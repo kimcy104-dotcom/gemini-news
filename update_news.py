@@ -24,34 +24,68 @@ def http_json(url, body=None, timeout=180):
         return json.loads(r.read().decode("utf-8"))
 
 
-def pick_model():
-    """사용 가능한 모델 중 최신 Flash(Lite·preview 제외)를 고른다."""
+PREFERRED = ["gemini-4-hydrogen"]          # 빠르고 저렴한 Gemini 4 기본 모델 (구글 권장)
+_working = {}
+
+
+def pick_models():
+    """써 볼 모델 순서: Gemini 4 Hydrogen → 최신 Flash → flash-latest. 실패하면 다음 모델로 넘어감."""
     if MODEL:
-        return MODEL
+        return [MODEL]
+    names = []
     try:
-        res = http_json(f"{BASE}/models?pageSize=200&key={API_KEY}")
+        res = http_json(f"{BASE}/models?pageSize=300&key={API_KEY}")
         names = [m["name"].split("/")[-1] for m in res.get("models", [])
                  if "generateContent" in m.get("supportedGenerationMethods", [])]
-        flash = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash", n)]
-        if flash:
-            flash.sort(key=lambda n: float(re.search(r"gemini-(\d+(?:\.\d+)?)", n).group(1)))
-            return flash[-1]
-        if "gemini-flash-latest" in names:
-            return "gemini-flash-latest"
     except Exception as e:
         print("모델 목록을 못 가져옴:", e)
-    return "gemini-flash-latest"
+    order = [m for m in PREFERRED if not names or m in names]
+    flash = [n for n in names if re.fullmatch(r"gemini-\d+(\.\d+)?-flash", n)]
+    flash.sort(key=lambda n: float(re.search(r"gemini-(\d+(?:\.\d+)?)", n).group(1)), reverse=True)
+    order += flash + ["gemini-flash-latest"]
+    seen = []
+    for m in order:
+        if m not in seen:
+            seen.append(m)
+    return seen
 
 
-def ask_gemini(model, prompt):
+def pick_model():
+    return pick_models()
+
+
+def _generate(model, body):
+    res = http_json(f"{BASE}/models/{model}:generateContent?key={API_KEY}", body)
+    parts = res["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts)
+
+
+def generate(models, body):
+    """사용 가능한 첫 번째 모델로 생성. 권한·요금·없는 모델 오류면 다음 모델로."""
+    order = ([_working["m"]] if _working.get("m") else []) + [m for m in models if m != _working.get("m")]
+    last = None
+    for m in order:
+        try:
+            out = _generate(m, body)
+            if _working.get("m") != m:
+                print("사용 모델:", m)
+            _working["m"] = m
+            return out
+        except urllib.error.HTTPError as e:
+            last = e
+            print(f"  {m} 사용 불가 (HTTP {e.code}) → 다음 모델 시도")
+            if e.code not in (400, 403, 404, 429):
+                raise
+    raise last or RuntimeError("쓸 수 있는 모델이 없어요")
+
+
+def ask_gemini(models, prompt):
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "tools": [{"google_search": {}}],               # 실시간 구글 검색으로 근거 찾기
         "generationConfig": {"temperature": 0.4},
     }
-    res = http_json(f"{BASE}/models/{model}:generateContent?key={API_KEY}", body)
-    parts = res["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+    return generate(models, body)
 
 
 def extract_json(text):
@@ -91,56 +125,139 @@ def fix_links(obj):
     return obj
 
 
-# ---------------------------------------------------------------- 카테고리별 지시
-COMMON = f"""오늘은 {TODAY_KO}({TODAY})이야. 구글 검색으로 오늘(없으면 최근 24~48시간) 한국 기준 실제 뉴스를 찾아서 정리해 줘.
-규칙:
-- 반드시 실제로 존재하는 기사만 사용. 지어내지 말 것.
-- url은 검색으로 확인한 원문 기사 주소만. 확실하지 않으면 "".
-- 요약·키워드·정리는 news에 넣은 기사 내용만 근거로.
-- 한국어로, 아래 JSON 형식 하나만 출력. 설명 문장이나 다른 글은 쓰지 말 것.
-- news 기사 형식: {{"title": 기사 제목, "summary": 1~2문장 요약, "source": 언론사, "date": "YYYY-MM-DD", "url": 원문 링크}}
-- summary 카드 형식: {{"title": 주제(15자 이내), "subtitle": "기사 N건 · 언론사", "text": 핵심 1~2문장(70자 이내), "url": 대표 기사 링크}}
-"""
+# ---------------------------------------------------------------- 뉴스 가져오기 (RSS)
+# 실제 기사 목록은 언론사 RSS에서 가져오고, 제미나이는 정리만 함 → 검색 기능 없이도 동작, 가짜 기사·링크 없음
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote
 
-TASKS = {
-    "fashion": COMMON + """
-분야: 패션 (트렌드·브랜드·셀럽 스타일)
-출력 JSON:
-{"keywords": ["#키워드" 3~5개],
- "celebs": [오늘 패션 기사·SNS에서 화제인 셀럽 이름 3~6명],
- "summary": [주제별 정리 카드 4~6개],
- "notes": [오늘의 스타일 메모 2~3개 {"title": 제목, "text": 1~2문장, "url": 관련 기사 링크}],
- "blogs": [요즘 뜨는 브랜드 3~8개 {"title": 브랜드 이름, "summary": 왜 화제인지 1~2문장, "source": 근거 언론사, "date": "YYYY-MM-DD", "url": 관련 기사 링크}],
- "news": [패션 기사 5~10개, 최신순]}""",
-    "economy": COMMON + """
-분야: 경제 (금리·물가·환율·증시·기업·부동산)
-출력 JSON:
-{"keywords": ["#키워드" 3~5개],
- "overview": 오늘 경제 뉴스 전체 총평 1~2문장(60자 이내),
- "summary": [주제별 정리 카드 4~6개],
- "news": [경제 기사 5~10개, 가장 중요한 기사를 맨 앞에]}""",
-    "politics": COMMON + """
-분야: 정치 (국회·정부·외교·선거). 특정 정당·인물을 편들지 말고 사실만 중립적으로.
-출력 JSON:
-{"keywords": ["#키워드" 3~5개],
- "overview": 오늘 정치 뉴스 전체 총평 1~2문장(60자 이내, 중립적으로),
- "summary": [주제별 정리 카드 4~6개],
- "news": [정치 기사 5~10개, 가장 중요한 기사를 맨 앞에]}""",
-    "society": COMMON + """
-분야: 사회 (생활·교육·노동·사건사고·날씨·보건)
-출력 JSON:
-{"keywords": ["#키워드" 3~5개],
- "overview": 오늘 사회 뉴스 전체 총평 1~2문장(60자 이내),
- "summary": [주제별 정리 카드 4~6개],
- "news": [사회 기사 5~10개, 가장 중요한 기사를 맨 앞에]}""",
-    "marketing": COMMON + """
-분야: 마케팅 (광고·캠페인·브랜딩·소비자 트렌드·유통)
-출력 JSON:
-{"keywords": ["#키워드" 3~5개],
- "overview": 오늘 마케팅 뉴스 전체 총평 1~2문장(60자 이내),
- "summary": [주제별 정리 카드 4~6개],
- "news": [마케팅 기사 5~10개, 최신순]}""",
+def gnews(q):
+    return "https://news.google.com/rss/search?q=" + quote(q + " when:1d") + "&hl=ko&gl=KR&ceid=KR:ko"
+
+FEEDS = {
+    "fashion":   [gnews("패션 트렌드"), gnews("패션 브랜드"), gnews("셀럽 패션")],
+    "economy":   ["https://www.yna.co.kr/rss/economy.xml", gnews("경제")],
+    "politics":  ["https://www.yna.co.kr/rss/politics.xml", gnews("정치")],
+    "society":   ["https://www.yna.co.kr/rss/society.xml", gnews("사회")],
+    "marketing": [gnews("마케팅"), gnews("광고 캠페인"), gnews("브랜드 마케팅")],
 }
+NAMES = {"fashion": "패션", "economy": "경제", "politics": "정치", "society": "사회", "marketing": "마케팅"}
+
+
+def strip_html(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = s.replace("&nbsp;", " ").replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def fetch_feed(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (news-tray bot)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    out = []
+    for it in root.iter("item"):
+        title = strip_html(it.findtext("title"))
+        link = (it.findtext("link") or "").strip()
+        src_el = it.find("source")
+        source = strip_html(src_el.text) if src_el is not None and src_el.text else ""
+        if not source and " - " in title:                     # 구글 뉴스: "제목 - 언론사"
+            title, source = title.rsplit(" - ", 1)
+        elif source and title.endswith(" - " + source):
+            title = title[: -len(" - " + source)]
+        if not source and "yna.co.kr" in url:
+            source = "연합뉴스"
+        desc = strip_html(it.findtext("description"))
+        if desc.startswith(title):
+            desc = desc[len(title):].strip(" -")
+        date = ""
+        try:
+            date = parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST).strftime("%Y-%m-%d")
+        except Exception:
+            pass
+        if title and link.startswith("http"):
+            out.append({"title": title, "source": source, "date": date, "url": link, "desc": desc[:300]})
+    return out
+
+
+def collect(key, limit=30):
+    arts, seen = [], set()
+    for url in FEEDS[key]:
+        try:
+            items = fetch_feed(url)
+            print(f"[{key}] {url[:60]}… {len(items)}건")
+        except Exception as e:
+            print(f"[{key}] RSS 실패 {url[:60]}…: {e}")
+            continue
+        for a in items:
+            k = re.sub(r"\W", "", a["title"])[:40]
+            if k in seen:
+                continue
+            seen.add(k)
+            arts.append(a)
+    # 오늘·어제 기사 우선
+    arts.sort(key=lambda a: a["date"], reverse=True)
+    return arts[:limit]
+
+
+def build_prompt(key, arts):
+    lst = [{"id": i, "title": a["title"], "source": a["source"], "date": a["date"], "desc": a["desc"]} for i, a in enumerate(arts)]
+    extra = ""
+    if key == "fashion":
+        extra = ('\n "celebs": [기사 제목·설명에 실제로 이름이 나온 셀럽 3~6명. 없으면 빈 배열],'
+                 '\n "notes": [오늘의 스타일 메모 2~3개 {"title": 제목, "text": 1~2문장, "id": 근거 기사 id}],'
+                 '\n "brands": [기사에 실제로 나온 화제 브랜드 3~8개 {"name": 브랜드 이름, "reason": 왜 화제인지 1~2문장, "id": 근거 기사 id}],')
+    else:
+        extra = '\n "overview": 오늘 ' + NAMES[key] + ' 뉴스 전체 총평 1~2문장(60자 이내' + (', 중립적으로' if key == "politics" else '') + '),'
+    return (f"오늘은 {TODAY_KO}이야. 아래는 오늘 {NAMES[key]} 분야 실제 기사 목록(제목·언론사·설명)이야.\n"
+            "이 목록만 근거로 정리해 줘. 목록에 없는 사실이나 숫자는 절대 지어내지 마.\n"
+            + ("정치는 특정 정당·인물을 편들지 말고 사실만 중립적으로.\n" if key == "politics" else "")
+            + "아래 JSON 하나만 출력해:\n{"
+            + '\n "keywords": ["#키워드" 3~5개],'
+            + extra
+            + '\n "summary": [주제별 정리 카드 4~6개 {"title": 주제(15자 이내), "text": 핵심 1~2문장(70자 이내), "ids": [관련 기사 id들]}],'
+            + '\n "picks": [가장 중요한 기사 6~10개 {"id": 기사 id, "summary": 제목·설명 기반 1~2문장 요약}] (중요한 순서)'
+            + "\n}\n\n기사 목록:\n" + json.dumps(lst, ensure_ascii=False))
+
+
+def mentioned(name, arts):
+    text = " ".join(a["title"] + " " + a["desc"] for a in arts)
+    return bool(name) and name.replace(" ", "") in text.replace(" ", "")
+
+
+def assemble(key, arts, r):
+    art = lambda i: arts[i] if isinstance(i, int) and 0 <= i < len(arts) else None
+    news = []
+    for p in r.get("picks", []):
+        a = art(p.get("id"))
+        if a and all(a["url"] != n["url"] for n in news):
+            news.append({"title": a["title"], "summary": p.get("summary") or a["desc"][:80],
+                         "source": a["source"], "date": a["date"], "url": a["url"]})
+    for a in arts:                                          # 6개가 안 되면 실제 기사로 채움
+        if len(news) >= 6:
+            break
+        if all(a["url"] != n["url"] for n in news):
+            news.append({"title": a["title"], "summary": a["desc"][:80], "source": a["source"], "date": a["date"], "url": a["url"]})
+    summary = []
+    for s in r.get("summary", []):
+        ids = [i for i in (s.get("ids") or []) if art(i)]
+        srcs = sorted({arts[i]["source"] for i in ids if arts[i]["source"]})
+        summary.append({"title": s.get("title", ""), "text": s.get("text", ""),
+                        "subtitle": f"기사 {len(ids)}건" + (f" · {srcs[0]}" + (" 외" if len(srcs) > 1 else "") if srcs else ""),
+                        "url": arts[ids[0]]["url"] if ids else ""})
+    out = {"keywords": [k if str(k).startswith("#") else "#" + str(k) for k in r.get("keywords", [])][:5],
+           "summary": summary, "news": news}
+    if key == "fashion":
+        out["celebs"] = [c for c in r.get("celebs", []) if mentioned(c, arts)][:6]
+        out["notes"] = [{"title": n.get("title", ""), "text": n.get("text", ""),
+                         "url": (art(n.get("id")) or {}).get("url", "")} for n in r.get("notes", [])][:3]
+        out["blogs"] = [{"title": b.get("name", ""), "summary": b.get("reason", ""),
+                         "source": (art(b.get("id")) or {}).get("source", ""), "date": (art(b.get("id")) or {}).get("date", ""),
+                         "url": (art(b.get("id")) or {}).get("url", "")}
+                        for b in r.get("brands", []) if mentioned(b.get("name", ""), arts)][:8]
+    else:
+        out["overview"] = r.get("overview", "")
+    return out
+
 
 # ---------------------------------------------------------------- 이번 주 SSCI 마케팅 논문
 # 논문 목록·서지 정보는 Crossref(DOI 공식 등록처)에서 가져오고, 제미나이는 초록 요약만 함 → 가짜 논문 방지
@@ -225,8 +342,7 @@ def summarize_papers(model, papers):
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.2}}
         for attempt in range(3):
             try:
-                res = http_json(f"{BASE}/models/{model}:generateContent?key={API_KEY}", body)
-                text = "".join(x.get("text", "") for x in res["candidates"][0]["content"]["parts"])
+                text = generate(model, body)
                 for it in extract_json(text).get("items", []):
                     sums[int(it.get("i", -1))] = it
                 break
@@ -261,7 +377,7 @@ def load_old():
 
 
 def save(data):
-    header = ("// what's in my tray! — 뉴스 데이터 (GitHub Actions가 매일 아침 자동 업데이트)\n"
+    header = ("// what's in my tray! — 뉴스 데이터 (GitHub Actions가 매일 아침 자동 업데이트: 연합뉴스·구글뉴스 RSS + Gemini 정리)\n"
               f"// 마지막 업데이트: {TODAY}\n"
               "// 마케팅 papers = 최근 7일 발행 SSCI 마케팅 논문 (Crossref 서지 + 초록 기반 요약)\n\n")
     body = "window.NEWS_DATA = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n"
@@ -271,34 +387,36 @@ def save(data):
 def main():
     if not API_KEY:
         sys.exit("GEMINI_API_KEY가 없어요. 저장소 Settings > Secrets and variables > Actions에 등록해 주세요.")
-    model = pick_model()
-    print("사용 모델:", model)
+    model = pick_models()
+    print("모델 후보:", ", ".join(model))
     old = load_old()
     new = dict(old)
     ok_count = 0
-    for key, prompt in TASKS.items():
+    for key in FEEDS:
+        arts = collect(key)
+        if not arts:
+            print(f"[{key}] 기사를 못 가져옴 → 어제 내용 유지")
+            continue
+        body = {"contents": [{"role": "user", "parts": [{"text": build_prompt(key, arts)}]}],
+                "generationConfig": {"temperature": 0.3}}
         result = None
         for attempt in range(3):
             try:
-                result = extract_json(ask_gemini(model, prompt))
+                result = assemble(key, arts, extract_json(generate(model, body)))
                 break
             except Exception as e:
-                print(f"[{key}] 시도 {attempt + 1} 실패: {e}")
+                print(f"[{key}] 정리 시도 {attempt + 1} 실패: {type(e).__name__}: {e}")
                 time.sleep(10 * (attempt + 1))
-        if not isinstance(result, dict) or not result.get("news"):
-            print(f"[{key}] 이번에는 건너뜀 → 어제 내용 유지")
-            continue
-        result = fix_links(result)
-        if key == "marketing" and isinstance(old.get(key), dict):   # 논문 칸은 아래 논문 단계에서 따로 갱신
+        if result is None:                                  # 제미나이가 실패해도 실제 기사 목록은 넣음
+            result = assemble(key, arts, {})
+            print(f"[{key}] 제미나이 정리 실패 → 기사 목록만 넣음")
+        if key == "marketing" and isinstance(old.get(key), dict):
             for f in ("papers", "papers_week"):
                 if f in old[key]:
                     result[f] = old[key][f]
-        for field in KEEP.get(key, []):                 # 직접 관리하는 칸은 그대로
-            if isinstance(old.get(key), dict) and field in old[key]:
-                result[field] = old[key][field]
         new[key] = result
         ok_count += 1
-        print(f"[{key}] 완료: 기사 {len(result.get('news', []))}개")
+        print(f"[{key}] 완료: 기사 {len(result['news'])}개, 정리 카드 {len(result['summary'])}개")
         time.sleep(3)
     # 이번 주 SSCI 논문 (최근 7일)
     try:
