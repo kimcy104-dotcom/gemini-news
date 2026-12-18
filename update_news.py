@@ -56,26 +56,55 @@ def pick_model():
 
 def _generate(model, body):
     res = http_json(f"{BASE}/models/{model}:generateContent?key={API_KEY}", body)
-    parts = res["candidates"][0]["content"]["parts"]
-    return "".join(p.get("text", "") for p in parts)
+    cands = res.get("candidates") or []
+    if not cands:
+        raise RuntimeError("빈 응답: " + json.dumps(res.get("promptFeedback", {}), ensure_ascii=False)[:200])
+    parts = (cands[0].get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    if not text.strip():
+        raise RuntimeError("글이 없는 응답 (finishReason: %s)" % cands[0].get("finishReason"))
+    return text
+
+
+def _err_body(e):
+    try:
+        return e.read().decode("utf-8", "ignore")[:300].replace("\n", " ")
+    except Exception:
+        return ""
+
+
+_dead = set()     # 이번 실행에서 못 쓰는 모델
 
 
 def generate(models, body):
-    """사용 가능한 첫 번째 모델로 생성. 권한·요금·없는 모델 오류면 다음 모델로."""
+    """쓸 수 있는 모델로 생성. 사용량 제한(429)이면 기다렸다 다시, 권한·없는 모델이면 다음 모델로."""
     order = ([_working["m"]] if _working.get("m") else []) + [m for m in models if m != _working.get("m")]
     last = None
     for m in order:
-        try:
-            out = _generate(m, body)
-            if _working.get("m") != m:
-                print("사용 모델:", m)
-            _working["m"] = m
-            return out
-        except urllib.error.HTTPError as e:
-            last = e
-            print(f"  {m} 사용 불가 (HTTP {e.code}) → 다음 모델 시도")
-            if e.code not in (400, 403, 404, 429):
-                raise
+        if m in _dead:
+            continue
+        for attempt in range(3):
+            try:
+                out = _generate(m, body)
+                if _working.get("m") != m:
+                    print("  사용 모델:", m)
+                _working["m"] = m
+                return out
+            except urllib.error.HTTPError as e:
+                last = e
+                msg = _err_body(e)
+                print(f"  {m} 오류 HTTP {e.code}: {msg}")
+                if e.code in (429, 500, 502, 503, 504):
+                    wait = 35 * (attempt + 1)
+                    if e.code == 429 and ("per day" in msg.lower() or "PerDay" in msg):
+                        print(f"  {m} 오늘 사용량 소진 → 다음 모델"); _dead.add(m); break
+                    print(f"  {wait}초 기다렸다가 다시 시도"); time.sleep(wait); continue
+                _dead.add(m); break                  # 400/401/403/404: 이 모델은 못 씀
+            except Exception as e:
+                last = e
+                print(f"  {m} 응답 문제: {type(e).__name__}: {e}")
+                time.sleep(5)
+        # 다음 모델로
     raise last or RuntimeError("쓸 수 있는 모델이 없어요")
 
 
@@ -339,8 +368,9 @@ def summarize_papers(model, papers):
                   "각 항목은 1~2문장, 60자 이내. 아래 JSON 하나만 출력:\n"
                   '{"items":[{"i":번호,"question":"연구 질문","method":"연구 방법","findings":"핵심 결과","implication":"시사점"}]}\n\n'
                   + json.dumps(todo, ensure_ascii=False))
-        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.2}}
-        for attempt in range(3):
+        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+        for attempt in range(2):
             try:
                 text = generate(model, body)
                 for it in extract_json(text).get("items", []):
@@ -359,7 +389,8 @@ def summarize_papers(model, papers):
             if s.get(k):
                 item[k] = s[k]
         if not any(k in item for k in ("question", "method", "findings", "implication")):
-            item["summary"] = "초록이 공개되지 않아 요약은 원문(DOI 링크)에서 확인해 주세요."
+            item["summary"] = ("한국어 요약을 만들지 못했어요. '크게 보기'에서 원문 초록을 확인해 주세요." if p.get("abstract")
+                               else "초록이 공개되지 않아 요약은 원문(DOI 링크)에서 확인해 주세요.")
         out.append(item)
     return out
 
@@ -400,15 +431,15 @@ def main():
             print(f"[{key}] 기사를 못 가져옴 → 어제 내용 유지")
             continue
         body = {"contents": [{"role": "user", "parts": [{"text": build_prompt(key, arts)}]}],
-                "generationConfig": {"temperature": 0.3}}
+                "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"}}
         result = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 result = assemble(key, arts, extract_json(generate(model, body)))
                 break
             except Exception as e:
                 print(f"[{key}] 정리 시도 {attempt + 1} 실패: {type(e).__name__}: {e}")
-                time.sleep(10 * (attempt + 1))
+                time.sleep(20)
         if result is None:                                  # 제미나이가 실패해도 실제 기사 목록은 넣음
             result = assemble(key, arts, {})
             print(f"[{key}] 제미나이 정리 실패 → 기사 목록만 넣음")
@@ -418,10 +449,11 @@ def main():
                     result[f] = old[key][f]
         new[key] = result
         ok_count += 1
-        print(f"[{key}] 완료: 기사 {len(result['news'])}개, 정리 카드 {len(result['summary'])}개")
-        time.sleep(3)
+        print(f"[{key}] 완료: 기사 {len(result['news'])}개, 정리 카드 {len(result['summary'])}개, 키워드 {len(result['keywords'])}개")
+        time.sleep(15)                                      # 무료 키 분당 제한을 피하려고 간격 두기
     # 이번 주 SSCI 논문 (최근 7일)
     try:
+        time.sleep(15)
         papers = fetch_week_papers()
         if papers:
             new.setdefault("marketing", {})
