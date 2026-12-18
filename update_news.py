@@ -234,7 +234,8 @@ def build_prompt(key, arts):
     if key == "fashion":
         extra = ('\n "celebs": [기사 제목·설명에 실제로 이름이 나온 셀럽 3~6명. 없으면 빈 배열],'
                  '\n "notes": [오늘의 스타일 메모 2~3개 {"title": 제목, "text": 1~2문장, "id": 근거 기사 id}],'
-                 '\n "brands": [기사에 실제로 나온 화제 브랜드 3~8개 {"name": 브랜드 이름, "reason": 왜 화제인지 1~2문장, "id": 근거 기사 id}],')
+                 '\n "brands": [기사에 실제로 나온 화제 브랜드 3~8개 {"name": 브랜드 이름, "reason": 왜 화제인지 1~2문장, "id": 근거 기사 id}],'
+                 '\n "blog_topics": [패션 블로그(내돈내산·코디 후기 블로그)에 오늘 쓰기 좋은 글 주제 추천 3개 {"text": 블로거에게 말하듯 친근한 1~2문장(70자 이내), "id": 근거 기사 id}],')
     else:
         extra = '\n "overview": 오늘 ' + NAMES[key] + ' 뉴스 전체 총평 1~2문장(60자 이내' + (', 중립적으로' if key == "politics" else '') + '),'
     return (f"오늘은 {TODAY_KO}이야. 아래는 오늘 {NAMES[key]} 분야 실제 기사 목록(제목·언론사·설명)이야.\n"
@@ -283,6 +284,8 @@ def assemble(key, arts, r):
                          "source": (art(b.get("id")) or {}).get("source", ""), "date": (art(b.get("id")) or {}).get("date", ""),
                          "url": (art(b.get("id")) or {}).get("url", "")}
                         for b in r.get("brands", []) if mentioned(b.get("name", ""), arts)][:8]
+        out["blog_topics"] = [{"text": b.get("text", ""), "url": (art(b.get("id")) or {}).get("url", "")}
+                              for b in r.get("blog_topics", []) if b.get("text")][:3]
     else:
         out["overview"] = r.get("overview", "")
     return out
