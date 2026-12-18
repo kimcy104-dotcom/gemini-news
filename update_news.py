@@ -353,6 +353,8 @@ def summarize_papers(model, papers):
     for i, p in enumerate(papers):
         s = sums.get(i, {})
         item = {k: p[k] for k in ("title", "authors", "journal", "year", "url")}
+        if p.get("abstract"):
+            item["abstract"] = p["abstract"][:2500]                     # 크게 보기 창에 원문 초록 표시
         for k in ("question", "method", "findings", "implication"):
             if s.get(k):
                 item[k] = s[k]

@@ -203,6 +203,33 @@
   .pn dl{display:grid;grid-template-columns:auto 1fr;gap:.15cqw .5cqw;font-size:1.05cqw;line-height:1.3}
   .pn dt{font-weight:700;color:#3b4a6b;white-space:nowrap}
   .pn dd{margin:0}
+  .pn{cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .pn:hover{transform:translateY(-2px);box-shadow:0 .4cqw .9cqw rgba(30,30,50,.2)}
+  .pn .zoom{float:right;color:#8a93ad;font-weight:400}
+  .ni.pi{cursor:pointer}
+  .ni.pi:hover{transform:translateX(3px)}
+  .ni .pno{display:block;color:#d2507c;font-weight:700;margin:0 0 .2em;font-size:.75cqw}
+  .switch.sw-news{justify-content:flex-start;align-items:stretch;text-align:left;padding:.5cqw .7cqw;gap:.2cqw}
+  .switch.sw-news .kwh{font-size:.85cqw;color:#c25b7e}
+  .switch.sw-news .kws{display:flex;flex-direction:column;gap:.25cqw;overflow-y:auto;font-size:inherit;scrollbar-width:thin}
+  .swn{display:block;background:rgba(255,255,255,.88);border-left:.25cqw solid #e58aa9;padding:.2cqw .4cqw;text-decoration:none;color:#3b2a30;font-family:'Noto Sans KR',sans-serif}
+  .swn b{display:block;font-size:.78cqw;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .swn small{font-size:.62cqw;color:#c06a8c}
+  a.swn:hover{background:#fff}
+  .pm-box{position:relative;width:min(720px,100%);font-family:'Noto Sans KR',sans-serif;color:#1f2a44;
+    background:#fffdf6 linear-gradient(#e9e3d3 1px,transparent 1px) 0 0/100% 28px;border:1px solid #e6dccb}
+  .pm-x{position:absolute;top:12px;right:14px;border:none;background:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .pm-no{font-size:13px;font-weight:700;color:#d2507c;letter-spacing:.05em}
+  .pm-title{font-family:'Noto Serif KR',serif;font-size:22px;line-height:1.35;margin:6px 40px 8px 0;color:#1f2a44}
+  .pm-meta{font-size:14px;color:#5d6680;margin-bottom:16px}
+  .pm-sec{background:rgba(255,255,255,.9);border-left:4px solid #e58aa9;padding:10px 14px;margin-bottom:10px}
+  .pm-sec h5{font-size:13px;color:#3b4a6b;margin-bottom:4px}
+  .pm-sec p{font-size:16px;line-height:1.6}
+  .pm-abs{margin:12px 0;font-size:14px;line-height:1.6;color:#333}
+  .pm-abs summary{cursor:pointer;font-weight:700;color:#3b4a6b}
+  .pm-abs p{margin-top:8px;background:#fff;padding:10px 12px}
+  .pm-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:12px;color:#8a7f74}
+  .pm-foot .btn{text-decoration:none}
   .pn-empty{font-family:'Gaegu',cursive;font-size:1.3cqw;color:#3b4a6b;line-height:1.5;padding:.4cqw .2cqw}
   .pn-empty b{font-size:1.6cqw;display:block;margin-bottom:.2cqw}
 
@@ -300,6 +327,13 @@
       <button class="btn" onclick="resetIcons()">처음 설정으로</button>
       <button class="btn" style="background:#e58aa9;color:#fff;border-color:#e58aa9" onclick="closePicker()">완료</button>
     </div>
+  </div>
+</div>
+
+<div class="picker" id="papermodal" onclick="if(event.target===this)closePaper()">
+  <div class="pbox pm-box">
+    <button class="pm-x" onclick="closePaper()" aria-label="닫기">✕</button>
+    <div id="pm-body"></div>
   </div>
 </div>
 
@@ -441,7 +475,7 @@ const CATS = [
   {key:'economy',   layout:'paper', en:'ECONOMY',  listTitle:'총 정리', list:'summary', name:'경제',   desc:'금리·물가·시장 흐름', box:[43.75,21.0,15.35,22.9], tag:{bg:'#ffccd4',left:'50%',bottom:'6%',center:true}},
   {key:'politics',  layout:'paper', en:'POLITICS', listTitle:'총 정리', list:'summary', name:'정치',   desc:'국회·정부·외교 이슈', box:[60.5,21.0,15.2,22.9], tag:{bg:'#edf6d7',left:'50%',bottom:'6%',center:true}},
   {key:'society',   layout:'paper', en:'SOCIETY',  listTitle:'총 정리', list:'summary', name:'사회',   desc:'생활·교육·사건 소식', box:[25.1,46.4,24.0,35.7], tag:{bg:'#ffe1e8',left:'50%',bottom:'5%',center:true}},
-  {key:'marketing', layout:'grid',  center:'papers', name:'마케팅', desc:'캠페인·소비자·브랜딩 사례', box:[50.5,46.4,25.5,35.7], tag:{bg:'#ffffe7',left:'50%',bottom:'5%',center:true}}
+  {key:'marketing', layout:'grid',  center:'papers', list:'papers', listTitle:'이번 주 SSCI 논문', screen:'news', name:'마케팅', desc:'캠페인·소비자·브랜딩 사례', box:[50.5,46.4,25.5,35.7], tag:{bg:'#ffffe7',left:'50%',bottom:'5%',center:true}}
 ];
 
 let NEWS = (typeof window.NEWS_DATA === 'object' && window.NEWS_DATA !== null) ? window.NEWS_DATA : {};
@@ -826,12 +860,22 @@ function renderCategory(key){
   for(let dd=1; dd<=days; dd++) cal += `<span class="${dd===today?'today':''}">${dd}</span>`;
   document.getElementById('cal').innerHTML = cal;
 
-  // 게임기 키워드
-  const kws = (NEWS[key] && Array.isArray(NEWS[key].keywords)) ? NEWS[key].keywords.filter(Boolean) : [];
-  document.getElementById('sw-head').textContent = kws.length ? c.name + ' 키워드' : '';
-  document.getElementById('sw-kws').innerHTML = kws.length
-    ? kws.slice(0,6).map(k=>`<span class="kw">${esc(String(k).startsWith('#')?k:'#'+k)}</span>`).join(', ')
-    : `<span class="kw big">#키워드</span>`;
+  // 게임기 화면: 마케팅은 기사 목록, 나머지는 #키워드
+  const sw = document.querySelector('.switch');
+  sw.classList.toggle('sw-news', c.screen==='news');
+  if(c.screen==='news'){
+    document.getElementById('sw-head').textContent = c.name + ' 기사' + (d.news.length ? ' ' + d.news.length + '건' : '');
+    document.getElementById('sw-kws').innerHTML = d.news.length
+      ? d.news.map(n=>{ const t = `<b>${esc(n.title)}</b><small>${esc(n.source)}</small>`;
+          return isUrl(n.url) ? `<a class="swn" href="${esc(n.url)}" target="_blank" rel="noopener">${t}</a>` : `<div class="swn">${t}</div>`; }).join('')
+      : `<span class="kw">기사가 곧 채워질 예정이에요</span>`;
+  } else {
+    const kws = (NEWS[key] && Array.isArray(NEWS[key].keywords)) ? NEWS[key].keywords.filter(Boolean) : [];
+    document.getElementById('sw-head').textContent = kws.length ? c.name + ' 키워드' : '';
+    document.getElementById('sw-kws').innerHTML = kws.length
+      ? kws.slice(0,6).map(k=>`<span class="kw">${esc(String(k).startsWith('#')?k:'#'+k)}</span>`).join(', ')
+      : `<span class="kw big">#키워드</span>`;
+  }
 
   // 포스트잇
   const noteText = document.getElementById('note-text');
@@ -902,12 +946,17 @@ function renderCategory(key){
 
   // 오른쪽 칸
   const mode = c.list || 'news';
-  const items = mode==='blogs' ? d.blogs : mode==='summary' ? d.summary : d.news;
+  const items = mode==='papers' ? d.papers : mode==='blogs' ? d.blogs : mode==='summary' ? d.summary : d.news;
   document.getElementById('r-title').textContent = c.listTitle || '기사 목록';
-  document.getElementById('r-count').textContent = items.length ? items.length + (mode==='news' ? '건' : '개') : '';
+  document.getElementById('r-count').textContent = mode==='papers' ? ((NEWS[key]&&NEWS[key].papers_week)||'') + (items.length ? ' · ' + items.length + '편' : '')
+    : (items.length ? items.length + (mode==='news' ? '건' : '개') : '');
   const list = document.getElementById('list');
   if(!items.length){
-    list.innerHTML = `<div class="empty">${mode==='blogs' ? '아직 담긴 브랜드가 없어요.' : mode==='summary' ? '아직 정리된 내용이 없어요.' : '아직 담긴 기사가 없어요.'}</div>`;
+    list.innerHTML = `<div class="empty">${mode==='papers' ? '이번 주 논문이 곧 채워질 예정이에요.' : mode==='blogs' ? '아직 담긴 브랜드가 없어요.' : mode==='summary' ? '아직 정리된 내용이 없어요.' : '아직 담긴 기사가 없어요.'}</div>`;
+    return;
+  }
+  if(mode==='papers'){
+    list.innerHTML = items.map((p,i)=>`<div class="ni pi" onclick="openPaper(${i})"><small class="pno">PAPER ${String(i+1).padStart(2,'0')}</small><b>${esc(p.title)}</b><small>${[p.journal,p.year].filter(Boolean).map(esc).join(' · ')}</small></div>`).join('');
     return;
   }
   if(mode==='summary'){
@@ -937,16 +986,33 @@ function renderPapers(c, d){
   }
   const row = (k,v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
   el.innerHTML = d.papers.map((p,i)=>{
-    const title = isUrl(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title);
+    const title = esc(p.title);
     const meta = [p.authors, p.journal, p.year].filter(Boolean).map(esc).join(' · ');
     const details = (p.question || p.method || p.findings || p.implication || p.memo)
       ? `${row('연구 질문',p.question)}${row('방법',p.method)}${row('핵심 결과',p.findings)}${row('시사점',p.implication)}${row('메모',p.memo)}`
       : row('요약', p.summary);
-    return `<div class="pn"><div class="no">PAPER ${String(i+1).padStart(2,'0')}</div><h4>${title}</h4>
+    return `<div class="pn" onclick="openPaper(${i})" title="눌러서 크게 보기"><div class="no">PAPER ${String(i+1).padStart(2,'0')} <span class="zoom">⤢ 크게 보기</span></div><h4>${title}</h4>
       ${meta?`<div class="meta">${meta}</div>`:''}
       <dl>${details}</dl></div>`;
   }).join('');
 }
+
+// 논문 크게 보기
+function openPaper(i){
+  const p = (catData('marketing').papers || [])[i]; if(!p) return;
+  const sec = (k,v) => v ? `<div class="pm-sec"><h5>${k}</h5><p>${esc(v)}</p></div>` : '';
+  document.getElementById('pm-body').innerHTML = `
+    <div class="pm-no">PAPER ${String(i+1).padStart(2,'0')}</div>
+    <h3 class="pm-title">${esc(p.title)}</h3>
+    <div class="pm-meta">${[p.authors,p.journal,p.year].filter(Boolean).map(esc).join(' · ')}</div>
+    ${sec('연구 질문',p.question)}${sec('연구 방법',p.method)}${sec('핵심 결과',p.findings)}${sec('시사점',p.implication)}${sec('메모',p.memo)}${sec('요약',p.summary)}
+    ${p.abstract ? `<details class="pm-abs"><summary>원문 초록 (Abstract)</summary><p>${esc(p.abstract)}</p></details>` : ''}
+    <div class="pm-foot">${isUrl(p.url) ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">논문 원문 보기 (DOI) →</a>` : ''}
+      <span>요약은 초록을 바탕으로 자동 생성됐어요. 인용 전 원문을 확인하세요.</span></div>`;
+  document.getElementById('papermodal').classList.add('on');
+}
+function closePaper(){ document.getElementById('papermodal').classList.remove('on'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closePaper(); });
 
 // 신문 지면 그리기 (이미지 없이 글로만 채우기)
 function renderPaper(c, d, main, extra){
