@@ -123,6 +123,10 @@
   .mw-bar i{width:.75cqw;height:.75cqw;border-radius:50%;display:inline-block}
   .mw-ep{font-size:.95cqw;color:#555;font-weight:700}
   .mw-txt{font-size:1.05cqw;line-height:1.55;flex:1;overflow:hidden;word-break:keep-all}
+  .mw-type{display:inline-block;font-size:.68cqw;font-weight:700;color:#fff;background:#e889a8;border-radius:1cqw;padding:.08cqw .55cqw;margin-left:.4cqw;vertical-align:middle}
+  .mw-title{font-weight:800;font-size:1.02cqw;line-height:1.4;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mw-hook{font-size:.78cqw;line-height:1.4;color:#777;margin-top:.25cqw;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mw-tags{font-size:.72cqw;color:#c06a8c;margin-top:.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mw-foot{display:flex;justify-content:space-between;align-items:center;font-size:.72cqw;color:#c06a8c}
   .mw-foot a{color:#c06a8c;text-decoration:none}
   .mw-foot a:hover{text-decoration:underline}
@@ -441,7 +445,7 @@
     </div>
     <!-- 패션: 카메라 대신 블로그 주제 추천 창 -->
     <div class="ov px bwin deco" id="blogwin" style="--x:494;--y:6;--w:220;--h:136;display:none">
-      <div class="mw" onclick="nextTopic()" title="눌러서 다음 주제 보기">
+      <div class="mw" onclick="nextTopic()" title="눌러서 다음 글감 보기">
         <div class="mw-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
         <div class="mw-ep" id="mw-ep">Episode #1</div>
         <div class="mw-txt" id="mw-txt"></div>
@@ -845,8 +849,11 @@ function renderTopic(){
   const ep = document.getElementById('mw-ep'), tx = document.getElementById('mw-txt'), ln = document.getElementById('mw-link'), cn = document.getElementById('mw-cnt');
   if(!list.length){ ep.textContent = 'Episode #1'; tx.textContent = '오늘의 블로그 주제 추천이 곧 채워질 예정이에요 ✍️'; ln.innerHTML = ''; cn.textContent = ''; return; }
   const it = list[topicIdx % list.length], text = typeof it==='string' ? it : it.text, url = typeof it==='string' ? '' : it.url;
-  ep.textContent = 'Episode #' + (topicIdx % list.length + 1);
-  tx.textContent = text;
+  ep.innerHTML = 'Episode #' + (topicIdx % list.length + 1) + (it.type ? `<span class="mw-type">${esc(it.type)}</span>` : '');
+  if(it.title){
+    const tags = Array.isArray(it.tags) ? it.tags.join(' ') : '';
+    tx.innerHTML = `<div class="mw-title">${esc(it.title)}</div>` + (text ? `<div class="mw-hook">${esc(text)}</div>` : '') + (tags ? `<div class="mw-tags">${esc(tags)}</div>` : '');
+  } else tx.textContent = text;
   ln.innerHTML = isUrl(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">참고 기사 →</a>` : '';
   cn.textContent = list.length > 1 ? `${topicIdx % list.length + 1} / ${list.length} ›` : '';
 }
@@ -947,7 +954,7 @@ function restoreIcons(){ hidden = []; saveHidden(); renderPicker(); }
 function chooseIcon(id){ chosen[pickCat] = id; saveIcons(); buildTray(); renderPicker(); }
 function resetIcons(){ chosen = Object.assign({}, DEFAULT_ICONS); saveIcons(); buildTray(); renderPicker(); }
 
-function esc(t){ return String(t ?? '').replace(/[&<>]/g, ''); }
+function esc(t){ return String(t ?? '').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 const isUrl = u => /^https?:\/\//.test(u||'');
 
 function catData(key){

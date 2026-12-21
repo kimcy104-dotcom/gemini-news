@@ -164,7 +164,7 @@ def gnews(q):
     return "https://news.google.com/rss/search?q=" + quote(q + " when:1d") + "&hl=ko&gl=KR&ceid=KR:ko"
 
 FEEDS = {
-    "fashion":   [gnews("패션 트렌드"), gnews("패션 브랜드"), gnews("셀럽 패션")],
+    "fashion":   [gnews("패션 트렌드"), gnews("패션 브랜드"), gnews("셀럽 패션"), gnews("공항패션"), gnews("신상 출시 가방 신발")],
     "economy":   ["https://www.yna.co.kr/rss/economy.xml", gnews("경제")],
     "politics":  ["https://www.yna.co.kr/rss/politics.xml", gnews("정치")],
     "society":   ["https://www.yna.co.kr/rss/society.xml", gnews("사회")],
@@ -234,8 +234,7 @@ def build_prompt(key, arts):
     if key == "fashion":
         extra = ('\n "celebs": [기사 제목·설명에 실제로 이름이 나온 셀럽 3~6명. 없으면 빈 배열],'
                  '\n "notes": [오늘의 스타일 메모 2~3개 {"title": 제목, "text": 1~2문장, "id": 근거 기사 id}],'
-                 '\n "brands": [기사에 실제로 나온 화제 브랜드 3~8개 {"name": 브랜드 이름, "reason": 왜 화제인지 1~2문장, "id": 근거 기사 id}],'
-                 '\n "blog_topics": [패션 블로그(내돈내산·코디 후기 블로그)에 오늘 쓰기 좋은 글 주제 추천 3개 {"text": 블로거에게 말하듯 친근한 1~2문장(70자 이내), "id": 근거 기사 id}],')
+                 '\n "brands": [기사에 실제로 나온 화제 브랜드 3~8개 {"name": 브랜드 이름, "reason": 왜 화제인지 1~2문장, "id": 근거 기사 id}],')
     else:
         extra = '\n "overview": 오늘 ' + NAMES[key] + ' 뉴스 전체 총평 1~2문장(60자 이내' + (', 중립적으로' if key == "politics" else '') + '),'
     return (f"오늘은 {TODAY_KO}이야. 아래는 오늘 {NAMES[key]} 분야 실제 기사 목록(제목·언론사·설명)이야.\n"
@@ -284,11 +283,70 @@ def assemble(key, arts, r):
                          "source": (art(b.get("id")) or {}).get("source", ""), "date": (art(b.get("id")) or {}).get("date", ""),
                          "url": (art(b.get("id")) or {}).get("url", "")}
                         for b in r.get("brands", []) if mentioned(b.get("name", ""), arts)][:8]
-        out["blog_topics"] = [{"text": b.get("text", ""), "url": (art(b.get("id")) or {}).get("url", "")}
-                              for b in r.get("blog_topics", []) if b.get("text")][:3]
     else:
         out["overview"] = r.get("overview", "")
     return out
+
+
+# ---------------------------------------------------------------- 내 블로그 글감 추천
+# 내 네이버 블로그 RSS에서 최근 글 제목을 읽어, 그 말투·형식에 맞춰 오늘의 글감을 추천해요
+MY_BLOG_ID = "nangchang_"
+TOPIC_TYPES = ["위시리스트", "오늘의 키워드", "검색 잘 되는 카테고리", "셀럽"]
+
+
+def my_blog_titles(limit=25):
+    url = f"https://rss.blog.naver.com/{MY_BLOG_ID}.xml"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (news-tray bot)"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            root = ET.fromstring(r.read())
+    except Exception as e:
+        print("[블로그] RSS 실패:", e)
+        return []
+    out = []
+    for it in root.iter("item"):
+        title = strip_html(it.findtext("title"))
+        cat = strip_html(it.findtext("category"))
+        if title:
+            out.append({"title": title, "category": cat})
+    print(f"[블로그] 내 글 제목 {len(out)}개")
+    return out[:limit]
+
+
+def blog_topics(models, arts, fashion):
+    mine = my_blog_titles()
+    lst = [{"id": i, "title": a["title"], "source": a["source"], "desc": a["desc"][:160]} for i, a in enumerate(arts)]
+    style = "\n".join(f"- [{m['category']}] {m['title']}" if m["category"] else f"- {m['title']}" for m in mine) \
+        or "(제목을 못 가져옴 — 일반적인 네이버 패션 블로그 후기 제목 형식으로)"
+    prompt = (f"오늘은 {TODAY_KO}이야. 나는 네이버에서 패션 블로그(내돈내산 후기, 협찬 후기, 코디, 맛집 등)를 운영해.\n"
+              "아래는 내가 실제로 쓴 블로그 글 제목들이야. 괄호·이모지·띄어쓰기·말투·길이·브랜드명 쓰는 방식까지 이 제목들 형식을 그대로 따라 해 줘.\n"
+              f"\n[내 블로그 제목들]\n{style}\n\n"
+              f"[오늘 패션 키워드] {', '.join(fashion.get('keywords', []))}\n"
+              f"[오늘 기사에 나온 셀럽] {', '.join(fashion.get('celebs', [])) or '없음'}\n"
+              "\n아래 오늘 패션 기사 목록을 근거로, 내가 오늘 쓰면 네이버에서 검색 유입이 잘 될 만한 글감을 종류별로 1개씩, 총 4개 추천해 줘.\n"
+              "- 위시리스트: 기사에 나온 신상·인기 아이템으로 '사고 싶은 것/위시리스트' 글\n"
+              "- 오늘의 키워드: 오늘 패션 키워드를 활용한 글\n"
+              "- 검색 잘 되는 카테고리: 네이버 패션에서 꾸준히 검색이 많은 카테고리(예: 가방, 신발, 코트, 가디건, 데일리룩, 출근룩, 하객룩 등 계절에 맞게)로 쓰는 글\n"
+              "- 셀럽: 기사에 실제로 나온 셀럽의 착장·아이템 정보 글 (기사에 셀럽이 없으면 다른 종류로 대체)\n"
+              "규칙: 기사에 없는 가격·숫자·사실은 지어내지 마. 셀럽·브랜드 이름은 기사에 실제로 나온 것만.\n"
+              "JSON 하나만 출력해:\n"
+              '{"topics": [{"type": 위 종류 이름 중 하나, "title": 내 블로그 형식 그대로 쓴 추천 제목, '
+              '"hook": 무엇을 쓰면 좋을지 1문장(50자 이내), "tags": [네이버에서 함께 검색될 키워드 3~5개], "id": 근거 기사 id}]}\n\n'
+              "기사 목록:\n" + json.dumps(lst, ensure_ascii=False))
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}}
+    r = extract_json(generate(models, body))
+    art = lambda i: arts[i] if isinstance(i, int) and 0 <= i < len(arts) else None
+    out = []
+    for tp in r.get("topics", []):
+        if not tp.get("title"):
+            continue
+        if tp.get("type") == "셀럽" and not any(mentioned(c, arts) and c in tp["title"] for c in fashion.get("celebs", [])):
+            continue                                       # 기사에 없는 셀럽이면 버림
+        out.append({"type": tp.get("type", ""), "title": tp["title"], "text": tp.get("hook", ""),
+                    "tags": ["#" + str(x).lstrip("#").replace(" ", "") for x in (tp.get("tags") or [])][:5],
+                    "url": (art(tp.get("id")) or {}).get("url", "")})
+    return out[:4]
 
 
 # ---------------------------------------------------------------- 이번 주 SSCI 마케팅 논문
@@ -446,6 +504,15 @@ def main():
         if result is None:                                  # 제미나이가 실패해도 실제 기사 목록은 넣음
             result = assemble(key, arts, {})
             print(f"[{key}] 제미나이 정리 실패 → 기사 목록만 넣음")
+        if key == "fashion":
+            time.sleep(15)
+            try:
+                result["blog_topics"] = blog_topics(model, arts, result)
+                print(f"[블로그 글감] {len(result['blog_topics'])}개")
+            except Exception as e:
+                print("[블로그 글감] 실패 → 어제 글감 유지:", e)
+                if isinstance(old.get(key), dict) and old[key].get("blog_topics"):
+                    result["blog_topics"] = old[key]["blog_topics"]
         if key == "marketing" and isinstance(old.get(key), dict):
             for f in ("papers", "papers_week"):
                 if f in old[key]:
