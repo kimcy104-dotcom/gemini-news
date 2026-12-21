@@ -123,6 +123,9 @@
   .mw-bar i{width:.75cqw;height:.75cqw;border-radius:50%;display:inline-block}
   .mw-ep{font-size:.95cqw;color:#555;font-weight:700}
   .mw-txt{font-size:1.05cqw;line-height:1.55;flex:1;overflow:hidden;word-break:keep-all}
+  .albumhd{font-weight:800;color:#c06a8c;margin:14px 0 2px;font-size:14px}
+  #camalbum button{position:relative}
+  .phdel{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:14px;line-height:20px;text-align:center;cursor:pointer}
   .mw-type{display:inline-block;font-size:.68cqw;font-weight:700;color:#fff;background:#e889a8;border-radius:1cqw;padding:.08cqw .55cqw;margin-left:.4cqw;vertical-align:middle}
   .mw-title{font-weight:800;font-size:1.02cqw;line-height:1.4;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .mw-hook{font-size:.78cqw;line-height:1.4;color:#777;margin-top:.25cqw;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -405,6 +408,9 @@
     <h3 id="cam-title">카메라 화면 배경</h3>
     <div class="pd">이 카테고리의 카메라 화면에 깔 색이나 사진을 고르세요.</div>
     <div class="bgrid" id="camgrid"></div>
+    <div class="albumhd">📷 내 사진함</div>
+    <div class="pd" id="album-note" style="margin:2px 0 8px"></div>
+    <div class="bgrid" id="camalbum"></div>
     <label class="chk"><input type="checkbox" id="cam-both"> 카메라 두 대 모두 똑같이</label>
     <label class="chk" style="margin-top:6px"><input type="checkbox" id="cam-allcat"> 모든 카테고리에 똑같이 적용</label>
     <div class="pfoot">
@@ -482,12 +488,12 @@
 
 <script>
 // ---------- 고정 설정 불러오기 (settings.js) ----------
-const SETTING_KEYS = ['tray-icons','icon-hidden','cat-bg','cam-bg2','panel-bg','card-icons','decor'];
+const SETTING_KEYS = ['tray-icons','icon-hidden','cat-bg','cam-bg2','panel-bg','card-icons','decor','photo-album'];
 const SETTING_IMG_PREFIX = ['cat-bg-img-','cam-bg-img-','panel-bg-img-'];
 function isSettingKey(k){ return SETTING_KEYS.includes(k) || SETTING_IMG_PREFIX.some(p=>k.startsWith(p)); }
 (function seedSettings(){
   const S = window.TRAY_SETTINGS;
-  if(!S || !S.data) return;
+  if(!S || !S.data || !Object.keys(S.data).length) return;   // 빈 설정 파일은 무시
   try{
     const mine = localStorage.getItem('settings-saved') || '';
     if(mine && mine >= S.saved) return;               // 이 브라우저 설정이 더 최신이면 그대로
@@ -517,6 +523,49 @@ function settingsChanged(){
   clearTimeout(_cloudTimer); _cloudTimer = setTimeout(pushSettings, 1500);
 }
 function b64(s){ return btoa(unescape(encodeURIComponent(s))); }
+// ---------- 내 사진함 ----------
+let album = [];
+try { album = JSON.parse(localStorage.getItem('photo-album')||'[]') || []; } catch(e){ album = []; }
+const _photoTmp = {};                       // 방금 올린 사진 (GitHub 반영 전까지 임시로 보여줌)
+function saveAlbum(){ try{ localStorage.setItem('photo-album', JSON.stringify(album)); }catch(e){ alert('사진함이 가득 찼어요. 자동 저장을 켜면 사진을 더 많이 넣을 수 있어요.'); } }
+function photoSrc(id){ if(_photoTmp[id]) return _photoTmp[id]; const p = album.find(x=>x.id===id); return p ? p.src : ''; }
+function shrinkImage(file, max, cb){
+  const r = new FileReader();
+  r.onload = ()=>{ const img = new Image();
+    img.onload = ()=>{ const s = Math.min(1, max/Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); cb(cv.toDataURL('image/jpeg',0.85)); };
+    img.src = r.result; };
+  r.readAsDataURL(file);
+}
+async function ghFile(path, method, body){
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`;
+  const hd = { 'Authorization': 'Bearer ' + ghToken(), 'Accept': 'application/vnd.github+json' };
+  if(method === 'GET') return fetch(url + '?t=' + Date.now(), {headers: hd, cache:'no-store'});
+  return fetch(url, {method, headers: hd, body: JSON.stringify(body)});
+}
+// 사진을 사진함에 넣고 id를 돌려줌 (자동 저장이 켜져 있으면 GitHub photos 폴더에 올림)
+async function addPhoto(dataUrl){
+  const id = 'p' + Date.now().toString(36);
+  if(ghToken()){
+    _photoTmp[id] = dataUrl;
+    try{
+      const r = await ghFile(`photos/${id}.jpg`, 'PUT', {message:'내 사진함에 사진 추가', content: dataUrl.split(',')[1]});
+      if(r.ok){ album.push({id, src:`photos/${id}.jpg`}); saveAlbum(); return id; }
+    }catch(e){}
+    alert('GitHub에 사진을 올리지 못해서 이 기기에만 저장했어요.');
+  }
+  album.push({id, src:dataUrl}); saveAlbum(); return id;
+}
+async function deletePhoto(id){
+  const p = album.find(x=>x.id===id); if(!p) return;
+  if(!confirm('이 사진을 사진함에서 지울까요?')) return;
+  album = album.filter(x=>x.id!==id); delete _photoTmp[id]; saveAlbum();
+  Object.keys(camBg).forEach(k=>{ if(camBg[k]==='ph:'+id) delete camBg[k]; }); saveCam(); applyCams(); renderCam();
+  if(p.src.startsWith('photos/') && ghToken()){
+    try{ const g = await ghFile(p.src,'GET'); if(g.ok){ const sha = (await g.json()).sha; await ghFile(p.src,'DELETE',{message:'내 사진함에서 사진 삭제', sha}); } }catch(e){}
+  }
+}
 async function pushSettings(){
   if(_cloudBusy){ _cloudAgain = true; return; }
   _cloudBusy = true;
@@ -558,7 +607,7 @@ function cloudSetup(){
   if(v === null) return;
   const tok = v.trim();
   try{ tok ? localStorage.setItem('gh-token', tok) : localStorage.removeItem('gh-token'); }catch(e){}
-  if(tok){ cloudStatus('wait'); pushSettings(); } else cloudStatus('off');
+  if(tok){ if(Object.keys(collectSettings()).length){ cloudStatus('wait'); pushSettings(); } else cloudStatus('ok'); } else cloudStatus('off');
 }
 // 설정이 바뀔 때마다 자동으로 저장
 const _origSet = localStorage.setItem.bind(localStorage), _origDel = localStorage.removeItem.bind(localStorage);
@@ -725,6 +774,7 @@ const slot = (cat,cam) => cat + ':' + cam;
 function camCss(cat, cam){
   const k = slot(cat,cam), v = camBg[k] || 'pinkwhite';
   if(v==='custom'){ try{ const d = localStorage.getItem('cam-bg-img-'+k); if(d) return `url("${d}") center/cover`; }catch(e){} }
+  if(v.startsWith('ph:')){ const s = photoSrc(v.slice(3)); if(s) return `url("${s}") center/cover`; }
   const b = CAM_BGS[v] || CAM_BGS.pinkwhite;
   return b.img ? `url("${b.img}") center/cover` : b.css;
 }
@@ -745,8 +795,11 @@ function renderCam(){
     `<button class="${cur===id?'sel':''}" style="background:${b.img?`url('${b.img}') center/cover`:b.css}" onclick="setCam('${id}')"><span>${b.name}</span></button>`).join('');
   let mine = null; try{ mine = localStorage.getItem('cam-bg-img-'+k); }catch(e){}
   if(mine) h += `<button class="${cur==='custom'?'sel':''}" style="background:url('${mine}') center/cover" onclick="setCam('custom')"><span>내 사진</span></button>`;
-  h += `<label class="up"><input type="file" accept="image/*" onchange="uploadCam(this)">＋<br>내 사진 올리기</label>`;
   document.getElementById('camgrid').innerHTML = h;
+  let a = album.map(p=>`<button class="${cur==='ph:'+p.id?'sel':''}" style="background:url('${photoSrc(p.id)}') center/cover" onclick="setCam('ph:${p.id}')"><i class="phdel" title="사진함에서 지우기" onclick="event.stopPropagation();deletePhoto('${p.id}')">×</i></button>`).join('');
+  a += `<label class="up"><input type="file" accept="image/*" multiple onchange="uploadCam(this)">＋<br>사진 넣기</label>`;
+  document.getElementById('camalbum').innerHTML = a;
+  document.getElementById('album-note').textContent = ghToken() ? '사진함은 GitHub에 저장돼서 폰·컴퓨터 어디서나 똑같이 보여요.' : '지금은 이 기기에만 저장돼요. ☁️ 자동 저장을 켜면 폰에서도 보여요.';
 }
 function setCam(id){
   const me = slot(curCat,curCam);
@@ -756,20 +809,15 @@ function setCam(id){
   });
   saveCam(); applyCams(); renderCam();
 }
-function uploadCam(input){
-  const f = input.files && input.files[0]; if(!f) return;
-  const r = new FileReader();
-  r.onload = ()=>{ const img = new Image();
-    img.onload = ()=>{
-      const s = Math.min(1, 700/Math.max(img.width, img.height));
-      const cv = document.createElement('canvas'); cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s);
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      const data = cv.toDataURL('image/jpeg',0.85); let ok = true;
-      camTargets().forEach(k=>{ try{ localStorage.setItem('cam-bg-img-'+k, data); }catch(e){ ok=false; } camBg[k]='custom'; });
-      if(!ok) alert('사진 용량이 커서 저장하지 못했어요. 더 작은 사진으로 해 보세요.');
-      saveCam(); applyCams(); renderCam(); };
-    img.src = r.result; };
-  r.readAsDataURL(f);
+async function uploadCam(input){
+  const files = [...(input.files||[])]; if(!files.length) return;
+  let last = null;
+  for(const f of files){
+    const data = await new Promise(res=>shrinkImage(f, 1000, res));
+    last = await addPhoto(data); renderCam();
+  }
+  input.value = '';
+  if(last) setCam('ph:'+last);        // 마지막으로 넣은 사진을 바로 적용
 }
 function resetCam(){ camTargets().forEach(k=>{ delete camBg[k]; try{ localStorage.removeItem('cam-bg-img-'+k); }catch(e){} }); saveCam(); applyCams(); renderCam(); }
 
