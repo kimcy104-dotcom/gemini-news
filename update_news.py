@@ -208,8 +208,9 @@ def fetch_feed(url):
     return out
 
 
-def collect(key, limit=30):
-    arts, seen = [], set()
+def collect(key, limit=40, per_source=6):
+    """여러 RSS에서 기사를 모아, 한 언론사가 목록을 독차지하지 않게 언론사별로 번갈아 섞어요."""
+    by_src, seen = {}, set()
     for url in FEEDS[key]:
         try:
             items = fetch_feed(url)
@@ -222,10 +223,19 @@ def collect(key, limit=30):
             if k in seen:
                 continue
             seen.add(k)
-            arts.append(a)
-    # 오늘·어제 기사 우선
-    arts.sort(key=lambda a: a["date"], reverse=True)
-    return arts[:limit]
+            by_src.setdefault(a["source"] or "기타", []).append(a)
+    for lst in by_src.values():                             # 언론사 안에서는 최신순
+        lst.sort(key=lambda a: a["date"], reverse=True)
+        del lst[per_source:]
+    # 기사 많은 언론사부터가 아니라 골고루: 한 바퀴에 언론사마다 1개씩
+    queues = sorted(by_src.values(), key=lambda l: l[0]["date"] if l else "", reverse=True)
+    arts = []
+    while len(arts) < limit and any(queues):
+        for q in queues:
+            if q and len(arts) < limit:
+                arts.append(q.pop(0))
+    print(f"[{key}] 언론사 {len(by_src)}곳에서 {len(arts)}건")
+    return arts
 
 
 def build_prompt(key, arts):
@@ -244,7 +254,7 @@ def build_prompt(key, arts):
             + '\n "keywords": ["#키워드" 3~5개],'
             + extra
             + '\n "summary": [주제별 정리 카드 4~6개 {"title": 주제(15자 이내), "text": 핵심 1~2문장(70자 이내), "ids": [관련 기사 id들]}],'
-            + '\n "picks": [가장 중요한 기사 6~10개 {"id": 기사 id, "summary": 제목·설명 기반 1~2문장 요약}] (중요한 순서)'
+            + '\n "picks": [가장 중요한 기사 6~10개 {"id": 기사 id, "summary": 제목·설명 기반 1~2문장 요약}] (중요한 순서, 여러 언론사가 골고루 섞이게, 같은 언론사는 최대 2개)'
             + "\n}\n\n기사 목록:\n" + json.dumps(lst, ensure_ascii=False))
 
 
@@ -258,10 +268,15 @@ def assemble(key, arts, r):
     news = []
     for p in r.get("picks", []):
         a = art(p.get("id"))
-        if a and all(a["url"] != n["url"] for n in news):
+        if a and all(a["url"] != n["url"] for n in news) and sum(n["source"] == a["source"] for n in news) < 2:
             news.append({"title": a["title"], "summary": p.get("summary") or a["desc"][:80],
                          "source": a["source"], "date": a["date"], "url": a["url"]})
     for a in arts:                                          # 6개가 안 되면 실제 기사로 채움
+        if len(news) >= 6:
+            break
+        if all(a["url"] != n["url"] for n in news) and sum(n["source"] == a["source"] for n in news) < 2:
+            news.append({"title": a["title"], "summary": a["desc"][:80], "source": a["source"], "date": a["date"], "url": a["url"]})
+    for a in arts:                                          # 언론사가 적은 날엔 제한 없이 채움
         if len(news) >= 6:
             break
         if all(a["url"] != n["url"] for n in news):
