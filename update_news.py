@@ -4,7 +4,7 @@ what's in my tray! — 매일 아침 news.js 자동 업데이트
 GitHub Actions가 매일 실행합니다. (설정: .github/workflows/update-news.yml)
 필요한 것: GitHub 저장소 Secrets에 GEMINI_API_KEY 등록
 """
-import json, os, re, sys, time, datetime, urllib.request, urllib.error
+import json, os, re, sys, time, datetime, html, urllib.request, urllib.error
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 MODEL = os.environ.get("GEMINI_MODEL", "").strip()          # 비워 두면 최신 Flash 모델을 자동 선택
@@ -174,8 +174,8 @@ NAMES = {"fashion": "패션", "economy": "경제", "politics": "정치", "societ
 
 
 def strip_html(s):
-    s = re.sub(r"<[^>]+>", " ", s or "")
-    s = s.replace("&nbsp;", " ").replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+    s = html.unescape(html.unescape(s or ""))              # &apos; 같은 기호를 원래 글자로
+    s = re.sub(r"<[^>]+>", " ", s).replace("\xa0", " ")
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -203,8 +203,10 @@ def fetch_feed(url):
             date = parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST).strftime("%Y-%m-%d")
         except Exception:
             pass
+        if re.search(r"이 시각 헤드라인|^\[(포토|게시판|인사|부고|날씨|그래픽|표)\]|^\[?오늘의 주요", title):
+            continue                                       # 기사 목록·사진·인사 같은 건 빼요
         if title and link.startswith("http"):
-            out.append({"title": title, "source": source, "date": date, "url": link, "desc": desc[:300]})
+            out.append({"title": title, "source": source, "date": date, "url": link, "desc": desc[:500]})
     return out
 
 
@@ -254,7 +256,7 @@ def build_prompt(key, arts):
             + '\n "keywords": ["#키워드" 3~5개],'
             + extra
             + '\n "summary": [주제별 정리 카드 4~6개 {"title": 주제(15자 이내), "text": 핵심 1~2문장(70자 이내), "ids": [관련 기사 id들]}],'
-            + '\n "picks": [가장 중요한 기사 6~10개 {"id": 기사 id, "summary": 제목·설명 기반 1~2문장 요약}] (중요한 순서, 여러 언론사가 골고루 섞이게, 같은 언론사는 최대 2개)'
+            + '\n "picks": [가장 중요한 기사 6~10개 {"id": 기사 id, "summary": 제목·설명 기반 1~2문장 요약, "points": [기사 내용을 정리한 핵심 3줄. 각 줄은 한 문장. 제목·설명에 있는 사실만 쓰고 없는 숫자·사실은 지어내지 말 것]}] (중요한 순서, 여러 언론사가 골고루 섞이게, 같은 언론사는 최대 2개)'
             + "\n}\n\n기사 목록:\n" + json.dumps(lst, ensure_ascii=False))
 
 
@@ -269,7 +271,8 @@ def assemble(key, arts, r):
     for p in r.get("picks", []):
         a = art(p.get("id"))
         if a and all(a["url"] != n["url"] for n in news) and sum(n["source"] == a["source"] for n in news) < 2:
-            news.append({"title": a["title"], "summary": p.get("summary") or a["desc"][:80],
+            pts = [str(x).strip() for x in (p.get("points") or []) if str(x).strip()][:3]
+            news.append({"title": a["title"], "summary": p.get("summary") or a["desc"][:80], "points": pts,
                          "source": a["source"], "date": a["date"], "url": a["url"]})
     for a in arts:                                          # 6개가 안 되면 실제 기사로 채움
         if len(news) >= 6:
@@ -322,14 +325,17 @@ def my_blog_titles(limit=25):
     for it in root.iter("item"):
         title = strip_html(it.findtext("title"))
         cat = strip_html(it.findtext("category"))
+        desc = strip_html(it.findtext("description"))[:400]   # 글 앞부분 (말투 참고용)
         if title:
-            out.append({"title": title, "category": cat})
+            out.append({"title": title, "category": cat, "desc": desc})
     print(f"[블로그] 내 글 제목 {len(out)}개")
     return out[:limit]
 
 
 def blog_topics(models, arts, fashion):
     mine = my_blog_titles()
+    global _MY_BLOG
+    _MY_BLOG = mine
     lst = [{"id": i, "title": a["title"], "source": a["source"], "desc": a["desc"][:160]} for i, a in enumerate(arts)]
     style = "\n".join(f"- [{m['category']}] {m['title']}" if m["category"] else f"- {m['title']}" for m in mine) \
         or "(제목을 못 가져옴 — 일반적인 네이버 패션 블로그 후기 제목 형식으로)"
@@ -361,7 +367,46 @@ def blog_topics(models, arts, fashion):
         out.append({"type": tp.get("type", ""), "title": tp["title"], "text": tp.get("hook", ""),
                     "tags": ["#" + str(x).lstrip("#").replace(" ", "") for x in (tp.get("tags") or [])][:5],
                     "url": (art(tp.get("id")) or {}).get("url", "")})
-    return out[:4]
+    out = out[:4]
+    if out:
+        time.sleep(15)
+        try:
+            blog_drafts(models, out, arts, mine)
+        except Exception as e:
+            print("[블로그 초안] 실패:", e)
+    return out
+
+
+_MY_BLOG = []
+
+
+def blog_drafts(models, topics, arts, mine):
+    """추천 글감마다 내 블로그 말투로 쓴 초안을 붙여요."""
+    samples = "\n\n".join(f"제목: {m['title']}\n앞부분: {m['desc']}" for m in mine[:8] if m.get("desc")) \
+        or "(내 글을 못 가져옴 — 친근한 네이버 패션 블로그 후기 말투로)"
+    lst = [{"i": i, "type": tp["type"], "title": tp["title"], "hook": tp["text"], "tags": tp["tags"],
+            "article": next(({"title": a["title"], "desc": a["desc"]} for a in arts if a["url"] == tp["url"]), None)}
+           for i, tp in enumerate(topics)]
+    prompt = ("나는 네이버 패션 블로그를 운영해. 아래는 내가 실제로 쓴 글의 제목과 앞부분이야. "
+              "말투(어미·이모지·줄바꿈·인사말·문단 길이)를 최대한 그대로 따라 해 줘.\n\n"
+              f"[내 글 샘플]\n{samples}\n\n"
+              "아래 글감마다 내가 바로 다듬어 올릴 수 있는 블로그 초안을 써 줘.\n"
+              "- 구성: 인사/도입 → 본문(소제목 2~3개, 소제목 앞에 이모지나 ▶ 같은 표시) → 마무리 인사 → 맨 끝 해시태그 한 줄\n"
+              "- 길이: 600~900자, 문단 사이 빈 줄\n"
+              "- 근거 기사에 있는 사실만 쓰고, 가격·사이즈·착용감처럼 내가 직접 확인해야 하는 부분은 "
+              "[가격 확인] [내 착용 사진] [사이즈 정보]처럼 대괄호 자리 표시로 남겨 둬. 내가 샀다거나 입어 봤다고 지어내지 마.\n"
+              "JSON 하나만 출력해: {\"drafts\": [{\"i\": 글감 번호, \"body\": 초안 전체(줄바꿈은 \\n)}]}\n\n"
+              "글감:\n" + json.dumps(lst, ensure_ascii=False))
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json", "maxOutputTokens": 8192}}
+    r = extract_json(generate(models, body))
+    n = 0
+    for d in r.get("drafts", []):
+        i = d.get("i")
+        if isinstance(i, int) and 0 <= i < len(topics) and str(d.get("body", "")).strip():
+            topics[i]["draft"] = str(d["body"]).strip()
+            n += 1
+    print(f"[블로그 초안] {n}개")
 
 
 # ---------------------------------------------------------------- 이번 주 SSCI 마케팅 논문
