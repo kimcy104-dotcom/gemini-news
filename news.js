@@ -1,822 +1,776 @@
 // what's in my tray! — 뉴스 데이터 (GitHub Actions가 매일 아침 자동 업데이트: 연합뉴스·구글뉴스 RSS + Gemini 정리)
-// 마지막 업데이트: 2026-12-28
+// 마지막 업데이트: 2026-12-29
 // 마케팅 papers = 최근 7일 발행 SSCI 마케팅 논문 (Crossref 서지 + 초록 기반 요약)
 
 window.NEWS_DATA = {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "fashion": {
     "keywords": [
-      "#글로벌진출",
-      "#SPA전쟁",
-      "#트렌드변화",
-      "#겨울패션",
-      "#유통확장"
+      "#패션결산",
+      "#유니클로",
+      "#무신사",
+      "#한국콜마",
+      "#K패션"
     ],
     "summary": [
       {
-        "title": "K패션 해외 진출 가속",
-        "text": "대중국 수출 10억 달러 돌파에 힘입어 해외 공략이 본격화되고 있습니다.",
-        "subtitle": "기사 3건 · 뉴스1 외",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMSWVVQ1BoNXItbnF2RENfNlVGdXJQd05HbE9UN1paMkR4S0YwOV90dXpiUFdiZ05LQkJGZWNhdllUbEp1MEpRV1o1UWFVSlpzQWdHcFVFYk10bUhNc3hZ?oc=5"
+        "title": "2026 패션 결산",
+        "text": "유니클로가 2조를 돌파하고 무신사는 상장을 추진하며 판도가 변했습니다.",
+        "subtitle": "기사 1건 · 데일리한국",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zRVktaXJTanNDVUxsbkVZY2JyMWRRcDRELUMzcFl3YTFwTjlNRFFvUVVERjRmdC1DTGNzU3Zid0hTMndLNUVMWmowY2pmdEEyRDZpajRjS0dzcXBYclR0TUZ5bVp6Y3pQeVNJYXpWb9IBc0FVX3lxTE5adnV3WnBZdThSek50Tk1hV21adUlWcDllZWZsYm1iSjZOd0JkTWQ4YlFka0gzb2tldW1SQlNsVk5Pak81bkMySHNnaW5UeVM2c243R25KUW1lY1RXaEJwSHZlSlhfakE1RnhSd3dqWmJ6czQ?oc=5"
       },
       {
-        "title": "SPA 시장 경쟁 격화",
-        "text": "유니클로와 탑텐 등이 출점과 효율화 등 엇갈린 전략으로 격돌합니다.",
-        "subtitle": "기사 3건 · 매일경제 외",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QdUtiSC1DNkJUUVVremw3aWY2QVN3VUo4VXhTUWxDMzNQT2VYUXpybVgta3FGdWpwUkdEUnk0V2I5WWdENktja1BlVTF0OGtaTU5sSjB3?oc=5"
+        "title": "K뷰티 콘텐츠 파워",
+        "text": "한국콜마가 화장품 ODM 업계 최초로 유튜브 구독자 10만 명을 달성했습니다.",
+        "subtitle": "기사 5건 · 뉴시안 외",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VUG5ERDZHQVBQMWZaWTRNZXZpQTRRTkVWckdLSExCTGZ6dWhUcjh0bTZpeUswQUpUSmU4RWZPdTM2bmtrUllaTWlFTWxHV3VrQ003dFBHc3h6Z0xNRXNJZElQWnFsSS0yaVHSAW9BVV95cUxNc1JjN3dIeDIycXBvUTBhdFJFeWluQUVoS0VUYmF0QVNjNDl1MXlDRGJINm9UbTVtTWQteDVnUWo0c0VSUzdkb2tkNEV1NUoxcnBHamlSbzN0OHlMalNuSE8zV2Y5TFdsZThqVEE0UVk?oc=5"
       },
       {
-        "title": "유통 채널의 패션 확장",
-        "text": "배달앱과 다이소 등 이종 플랫폼이 패션·뷰티 유통망을 공격적으로 넓힙니다.",
-        "subtitle": "기사 2건 · 인더뉴스 외",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5xYXZIaENDT2J5V1BUcEFrdWJQQ1cySnQ4ZjV3b0txZ2hHQWxxbkVlcTRqcWlUYlQ0YWlyaUNpZWNZNzN1U2swNnA5OUw?oc=5"
+        "title": "글로벌 시장 공략",
+        "text": "신세계백화점의 K브랜드 육성과 무센트의 대만 3호점 오픈이 이어졌습니다.",
+        "subtitle": "기사 3건 · 비즈워치 외",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jUXhZYWR2UnlpLWw1cFJBVDNjaGxleU1IdUY0ekhURVFvd2hIMDRvZk5UdFBUQzRRY09OdXpwTjFhWU9JY1RLWHk1X0RXNmZkcUdfSnh3Vmg4X2I4cGptV2VSZ1VRazM2dXEwNg?oc=5"
       },
       {
-        "title": "글로벌 패션 브랜드 유치",
-        "text": "킴 카다시안의 스킴스 등이 국내 상륙을 준비하며 시장의 주목을 받습니다.",
-        "subtitle": "기사 1건 · 서울경제TV",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMZ3hpbmIyMG5CaHNtLWhXdG1TTkFQRTBCMGJHM3JwSHlrZHFremYxVy1JSU5VOG5LMWNISTVWMm52NkVicHRhZlBQcGpKeXBGa09vVmhyR3JuOG5DMDl5dy15QWU?oc=5"
+        "title": "오프라인 공간 혁신",
+        "text": "여주 프리미엄 아울렛 쇼핑단지 조성과 아이스링크 런웨이가 화제입니다.",
+        "subtitle": "기사 2건 · 어패럴뉴스 외",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYZ0k0N25fQkRTVGJyeUtfSlJBZXE0ZVZqTDZ4QnpXcmhHejVQVGtveTZVNlBHcjdCbXl5Ynd6TE12TFYteEs2MVZjWVU4V2FSMmVkMW5tbHFldzU2SVhDU1FTVWIya1VBZzhRbTNsalRGaXV6Wnc?oc=5"
+      },
+      {
+        "title": "백화점 친환경 전략",
+        "text": "백화점들이 헌 옷을 사들이며 다음 구매를 유도하는 마케팅에 나섰습니다.",
+        "subtitle": "기사 1건 · 아이뉴스24",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9DcmhwMDlSYlNmakFaM2ZrMXdrXzgtdmlZZnJuMXZ2dnZpZnBIQzg3am9LSEpwWG5UejVkM3paa0tqY0l1dkxZQmhwZw?oc=5"
       }
     ],
     "news": [
       {
-        "title": "킴 카다시안 ‘스킴스’ 내년 국내 상륙…한섬 단독 매장",
-        "summary": "킴 카다시안의 브랜드 스킴스가 내년 한섬을 통해 국내 단독 매장을 오픈하며 상륙합니다.",
+        "title": "[2026 결산] 유니클로는 2조 돌파, 무신사는 상장 추진…달라진 패션 판도",
+        "summary": "2026년 결산 결과 유니클로의 매출 2조 돌파와 무신사의 상장 추진으로 패션 시장 판도가 바뀌었습니다.",
         "points": [
-          "킴 카다시안의 브랜드 스킴스가 내년에 국내에 진출합니다.",
-          "한섬을 통해 국내 단독 매장이 전개될 예정입니다.",
-          "글로벌 유명 패션 브랜드의 국내 오프라인 상륙 소식입니다."
+          "2026년 결산에서 유니클로가 매출 2조 원을 돌파했습니다.",
+          "무신사는 기업공개(상장)를 추진하며 시장 영향력을 키우고 있습니다.",
+          "대형 패션 플랫폼과 SPA 브랜드 중심으로 시장 판도가 달라졌습니다."
         ],
-        "source": "서울경제TV",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMZ3hpbmIyMG5CaHNtLWhXdG1TTkFQRTBCMGJHM3JwSHlrZHFremYxVy1JSU5VOG5LMWNISTVWMm52NkVicHRhZlBQcGpKeXBGa09vVmhyR3JuOG5DMDl5dy15QWU?oc=5"
+        "source": "데일리한국",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zRVktaXJTanNDVUxsbkVZY2JyMWRRcDRELUMzcFl3YTFwTjlNRFFvUVVERjRmdC1DTGNzU3Zid0hTMndLNUVMWmowY2pmdEEyRDZpajRjS0dzcXBYclR0TUZ5bVp6Y3pQeVNJYXpWb9IBc0FVX3lxTE5adnV3WnBZdThSek50Tk1hV21adUlWcDllZWZsYm1iSjZOd0JkTWQ4YlFka0gzb2tldW1SQlNsVk5Pak81bkMySHNnaW5UeVM2c243R25KUW1lY1RXaEJwSHZlSlhfakE1RnhSd3dqWmJ6czQ?oc=5"
       },
       {
-        "title": "'K패션' 對中 수출액 2년 연속 10억 달러 돌파…무신사·LF 등 공략 가속",
-        "summary": "K패션의 대중국 수출액이 2년 연속 10억 달러를 돌파하며 무신사와 LF 등 브랜드의 해외 공략이 가속화되고 있습니다.",
+        "title": "여주 프리미엄 아울렛, 국경을 초월한 세계적 쇼핑단지 만든다",
+        "summary": "여주 프리미엄 아울렛이 국경을 초월한 세계적인 쇼핑단지 조성을 추진합니다.",
         "points": [
-          "K패션 대중국 수출액이 2년 연속 10억 달러를 넘어섰습니다.",
-          "무신사와 LF 등이 중국 시장 공략에 적극적으로 나서고 있습니다.",
-          "국내 패션 기업들의 글로벌 진출 속도가 빨라지고 있습니다."
+          "여주 프리미엄 아울렛이 세계적인 쇼핑단지 조성을 목표로 합니다.",
+          "국경을 초월하는 글로벌 쇼핑 거점으로의 도약을 준비합니다.",
+          "어패럴뉴스에서 관련 내용을 보도했습니다."
         ],
-        "source": "뉴스1",
+        "source": "어패럴뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYZ0k0N25fQkRTVGJyeUtfSlJBZXE0ZVZqTDZ4QnpXcmhHejVQVGtveTZVNlBHcjdCbXl5Ynd6TE12TFYteEs2MVZjWVU4V2FSMmVkMW5tbHFldzU2SVhDU1FTVWIya1VBZzhRbTNsalRGaXV6Wnc?oc=5"
+      },
+      {
+        "title": "한국콜마 유튜브 구독자 10만명…업계 첫 유튜브 실버버튼",
+        "summary": "한국콜마가 화장품 ODM 업계 최초로 유튜브 구독자 10만 명을 달성하며 실버버튼을 획득했습니다.",
+        "points": [
+          "한국콜마 공식 유튜브 채널 구독자가 10만 명을 돌파했습니다.",
+          "화장품 ODM 업계 최초로 실버버튼을 수상했습니다.",
+          "K뷰티와 예능 콘텐츠를 결합해 글로벌 공략을 이어가고 있습니다."
+        ],
+        "source": "머니투데이",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5VUG5ERDZHQVBQMWZaWTRNZXZpQTRRTkVWckdLSExCTGZ6dWhUcjh0bTZpeUswQUpUSmU4RWZPdTM2bmtrUllaTWlFTWxHV3VrQ003dFBHc3h6Z0xNRXNJZElQWnFsSS0yaVHSAW9BVV95cUxNc1JjN3dIeDIycXBvUTBhdFJFeWluQUVoS0VUYmF0QVNjNDl1MXlDRGJINm9UbTVtTWQteDVnUWo0c0VSUzdkb2tkNEV1NUoxcnBHamlSbzN0OHlMalNuSE8zV2Y5TFdsZThqVEE0UVk?oc=5"
+      },
+      {
+        "title": "미국 패션주 온기 국내로 번지나…F&F·한섬 해외 매출 기대",
+        "summary": "미국 패션주의 훈풍이 국내로 전해지며 F&F와 한섬의 해외 매출에 대한 기대감이 커지고 있습니다.",
+        "points": [
+          "미국 패션주의 온기가 국내 증시 및 업계로 확산되고 있습니다.",
+          "F&F와 한섬의 해외 시장 매출 성장이 기대되고 있습니다.",
+          "국내 패션 기업들의 글로벌 진출 성과에 시장의 관심이 쏠립니다."
+        ],
+        "source": "핀포인트뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBNWHN2d3NHdm9hVThCOGpISGxjRXU5N1ZweFp3aF8zQ2dEVUxSWDdHYnB5dllEVno1WW9VSGtRMjlkQUVGU0xLQi1IVE5UMkVTN1FGNHdqWWRwVXJGMmtSQXlCRzRiNTdmS1c2anhlUU5Oc2M?oc=5"
+      },
+      {
+        "title": "[비즈人워치]신세계百, 'K브랜드'로 해외 줄세운 비결은",
+        "summary": "신세계백화점이 K브랜드를 앞세워 해외 고객들의 발길을 사로잡고 있습니다.",
+        "points": [
+          "신세계백화점이 K패션 브랜드를 전면에 내세웠습니다.",
+          "해외 현지 고객들을 줄 세우는 성과를 거두었습니다.",
+          "비즈워치가 신세계의 K브랜드 글로벌 전략 비결을 조명했습니다."
+        ],
+        "source": "비즈워치",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jUXhZYWR2UnlpLWw1cFJBVDNjaGxleU1IdUY0ekhURVFvd2hIMDRvZk5UdFBUQzRRY09OdXpwTjFhWU9JY1RLWHk1X0RXNmZkcUdfSnh3Vmg4X2I4cGptV2VSZ1VRazM2dXEwNg?oc=5"
+      },
+      {
+        "title": "헌 옷 사들이는 백화점…노리는 건 '다음 한 벌'",
+        "summary": "백화점들이 고객들의 헌 옷을 직접 사들이며 다음 패션 소비를 유도하고 있습니다.",
+        "points": [
+          "백화점 업계가 고객의 헌 옷을 사들이는 서비스를 전개합니다.",
+          "중고 의류 매입을 통해 '다음 한 벌'의 신규 구매를 노리고 있습니다.",
+          "아이뉴스24에서 백화점의 새로운 집객 전략을 다뤘습니다."
+        ],
+        "source": "아이뉴스24",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9DcmhwMDlSYlNmakFaM2ZrMXdrXzgtdmlZZnJuMXZ2dnZpZnBIQzg3am9LSEpwWG5UejVkM3paa0tqY0l1dkxZQmhwZw?oc=5"
+      },
+      {
+        "title": "미스토 그룹, K패션 브랜드 ‘무센트’ 대만 3호점 오픈",
+        "summary": "미스토 그룹이 운영하는 K패션 브랜드 무센트가 대만에 3호점을 열었습니다.",
+        "points": [
+          "미스토 그룹의 패션 브랜드 무센트가 해외 확장에 나섰습니다.",
+          "대만 시장에서 세 번째 매장을 공식 오픈했습니다.",
+          "K패션 브랜드의 글로벌 오프라인 공략이 이어지고 있습니다."
+        ],
+        "source": "패션포스트",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMSWVVQ1BoNXItbnF2RENfNlVGdXJQd05HbE9UN1paMkR4S0YwOV90dXpiUFdiZ05LQkJGZWNhdllUbEp1MEpRV1o1UWFVSlpzQWdHcFVFYk10bUhNc3hZ?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAyNXQ3UVUzQzE5Rm12REt1MnZLMVVHdUdPQ2htNW9MNmk0SDQ2LWlFYVBDOXp2M0Uxb0czUGcxNWdUMlRmLUIxUTVFUnllWXlWR2ljMXA4alNITGlJX29JV08tNmpfV0M4MUg1YVNsOWEtc1J5b2xLZw?oc=5"
       },
       {
-        "title": "‘2조’ 유니클로·‘추격자’ 탑텐…내년에도 SPA 전성시대",
-        "summary": "유니클로가 매출 2조 원을 기록하고 탑텐이 추격에 나서면서 내년에도 SPA 시장의 강세가 이어질 전망입니다.",
+        "title": "무신사, ‘AI 네이티브’ 개발자 채용 신입까지 넓힌다",
+        "summary": "무신사가 신입 개발자 채용까지 AI 네이티브 인재로 범위를 확대합니다.",
         "points": [
-          "유니클로가 2조 원대 규모를 기록하며 시장을 리드하고 있습니다.",
-          "탑텐이 유니클로의 뒤를 쫓으며 치열하게 경쟁 중입니다.",
-          "내년 패션업계에서도 SPA 브랜드 전성시대가 지속될 것으로 전망됩니다."
+          "무신사가 'AI 네이티브' 개발자 채용을 적극 진행합니다.",
+          "경력직뿐만 아니라 신입 채용까지 대상을 확대했습니다.",
+          "테크 기반 패션 플랫폼 경쟁력을 강화하기 위한 전략입니다."
         ],
-        "source": "이데일리",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdjBMd2FxVHp0VHkyZFVSWWRPZWNsMk5UejZUUDlqM1NnTFgtY3MxZjllQTJ5ZjJzSGFfSGUzNW55UHR5bkdmWE1NYzRXSnNrcklQRG80eU1wSXBlYTlUUWg2OVIxX3FxdTBTV2dDQjRfdF8tZF91d3Fyb1EyLXJ5Qg?oc=5"
-      },
-      {
-        "title": "코오롱스포츠, 장 꼴로나와 만나 새롭게 진화했다!",
-        "summary": "코오롱스포츠가 디자이너 장 꼴로나와 협업해 새롭게 진화한 라인업을 공개했습니다.",
-        "points": [
-          "코오롱스포츠가 장 꼴로나와 손을 잡았습니다.",
-          "새로운 협업을 통해 브랜드 진화를 꾀하고 있습니다.",
-          "아웃도어 브랜드의 감각적인 변신이 돋보입니다."
-        ],
-        "source": "bnt뉴스",
+        "source": "Fashion Insight",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5heEEzSzhOVUlwNTNsdEFSWlk4ZFNHUXI1RnlIV3RScFJzaWpwemZ6ck1LQUdBRWg4VDdoVno5WGdROU8ya3BONTR6MFZ3QjNOLTJhVWJUQUlScW1feEhyNnBDdW8?oc=5"
-      },
-      {
-        "title": "뷰티·패션 고속성장…다이소, 물류에 1조 베팅[다이소의 성장법]②",
-        "summary": "뷰티와 패션 부문의 고속 성장을 바탕으로 다이소가 물류 부문에 1조 원 투자를 단행했습니다.",
-        "points": [
-          "다이소의 뷰티와 패션 카테고리가 고속 성장세를 보이고 있습니다.",
-          "성장에 힘입어 물류 인프라에 1조 원 규모의 투자를 결정했습니다.",
-          "저가 유통 채널의 패션·뷰티 영향력이 크게 확대되고 있습니다."
-        ],
-        "source": "인더뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE84NXlHUFNZaG5pRFpqN2ZzYl9JY3g2U2RWQ3QyRmVsclp5aXY3SGZBbV8wZExBdkNXUzI3RXp3ZUdRcFBUb0puSVZjcnVDYjhPRm84QjBJQ0dBekJyakp4YV9FamM?oc=5"
-      },
-      {
-        "title": "급할 땐 옷도 화장품도 배달…‘배달앱 쇼핑’ 24.7조 지형 넓힌다",
-        "summary": "옷과 화장품까지 배달앱으로 주문하는 문화가 번지며 배달앱 쇼핑 시장이 24조 원대 규모로 지형을 넓히고 있습니다.",
-        "points": [
-          "급할 때 옷과 화장품까지 배달앱으로 즉시 주문하는 수요가 늘고 있습니다.",
-          "배달앱 쇼핑 시장이 24.7조 원 규모로 영역을 확장하고 있습니다.",
-          "패션 및 뷰티 구매 접점이 퀵커머스로 진화하고 있습니다."
-        ],
-        "source": "테넌트뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5xYXZIaENDT2J5V1BUcEFrdWJQQ1cySnQ4ZjV3b0txZ2hHQWxxbkVlcTRqcWlUYlQ0YWlyaUNpZWNZNzN1U2swNnA5OUw?oc=5"
-      },
-      {
-        "title": "일상복 넘어 파티룩까지…다운 재킷의 이유 있는 변신",
-        "summary": "다운 재킷이 단순한 방한용 일상복을 넘어 연말 파티룩 아이템으로까지 변신을 거듭하고 있습니다.",
-        "points": [
-          "다운 재킷이 일상적인 겨울 방한복 영역을 뛰어넘고 있습니다.",
-          "연말 모임과 파티룩으로도 활용 가능한 디자인 변신이 이뤄졌습니다.",
-          "아우터의 용도와 스타일링 범위가 한층 다채로워지고 있습니다."
-        ],
-        "source": "데일리안",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQU1c5SklobXkzWFAwaXYyM2M3eGhaWlNQU0MwbTkxNkh2X00yalVhajV3Xzh1Y3lDblV4Ymw3SVNEM0dpRExTMjVFZHktWHRjOUFwRENPR0FobDZKY09FWXJhdnNHanJDM0xkSGxoVktWUEdCQlNTLVh6RDUxN2FyWjV6dkhuY2JMVDdKbHN4TTF1MWNSVW9QaE5BV2xORWZTZFpXUkNwcy02LUJoYmJlaUZKckx3TWJVM3k0TGtEUmJuNVNHUkV1cWxRWTJlRmt3YlRoN25RUFpTVTJ0SDQtUkpMY3BqZDJqTThhTzd3V1ppRnFISVNhRnFvd3JhdWFJWVBMZ0tSVVlqeUtvMUFnM1UtQl96WFh4S3lycG54UUZxX0k?oc=5"
-      },
-      {
-        "title": "주지훈, '핑계고' 시상식에 얼마나 진심이었길래…맞춤 수트 특별 제작",
-        "summary": "배우 주지훈이 유튜브 '핑계고' 시상식을 위해 특별 맞춤 수트를 제작해 착용했습니다.",
-        "points": [
-          "주지훈이 '핑계고' 시상식 참가를 위해 맞춤 수트를 특별 제작했습니다.",
-          "콘텐츠 행사에 대한 진심 어린 패션 준비가 주목을 받았습니다.",
-          "셀럽의 개성 넘치는 수트 스타일링이 화제가 되었습니다."
-        ],
-        "source": "조선일보",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVU9JbEI3cXIwWXJQNVlzb2hfdmZzNG1HamlkUWVscVpsbXhmRnFZSlZmaDc2S204SU5WcEJETkNHaW9NcEhxbl9abXNYR3RUbF93U1NBeXNTZlBNNENiWU1fZlJDVVFtaVNmS29fUXlzOVFXNzhscnc3cFlwZU5RZW0zWGE2SFg0REl1clZJTVNwdXJO?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2UnkyX0dkcXVpaWNDUkJYVDc1SHdWcGRvQ0NEVm82LTRsYWM5Q2tJdTFzcVlLa0EwQ0lYeS12T1VFUFlNSXo0YVlXZ0MxdDdVV1N0azV3?oc=5"
       }
     ],
     "celebs": [
-      "메건 마클",
-      "킴 카다시안",
-      "주지훈",
-      "윈터",
-      "장 꼴로나"
+      "노현우",
+      "박민우"
     ],
     "notes": [
       {
-        "title": "다운 재킷의 변신",
-        "text": "패딩과 다운 재킷이 일상복을 넘어 파티룩으로까지 영역을 확장하고 있습니다.",
-        "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQU1c5SklobXkzWFAwaXYyM2M3eGhaWlNQU0MwbTkxNkh2X00yalVhajV3Xzh1Y3lDblV4Ymw3SVNEM0dpRExTMjVFZHktWHRjOUFwRENPR0FobDZKY09FWXJhdnNHanJDM0xkSGxoVktWUEdCQlNTLVh6RDUxN2FyWjV6dkhuY2JMVDdKbHN4TTF1MWNSVW9QaE5BV2xORWZTZFpXUkNwcy02LUJoYmJlaUZKckx3TWJVM3k0TGtEUmJuNVNHUkV1cWxRWTJlRmt3YlRoN25RUFpTVTJ0SDQtUkpMY3BqZDJqTThhTzd3V1ppRnFISVNhRnFvd3JhdWFJWVBMZ0tSVVlqeUtvMUFnM1UtQl96WFh4S3lycG54UUZxX0k?oc=5"
+        "title": "새해 스타일을 채우는 레드 컬러",
+        "text": "2027년 새해 패션을 맞아 옷장에 포인트가 될 레드 컬러 아이템을 준비해보세요.",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8tNndpVEtHY3R3MmVjc1g2NlpORDB2UVJvTzRNY1ZZZ1ZEY1hQUzV5ZmFxQVUzZXRLTmhjeFpqRzhEZEZBbGZyd1BoRmtISlNXVDBSdGtMenhQdw?oc=5"
       },
       {
-        "title": "자연을 닮은 개성 연출",
-        "text": "자연을 닮은 색채와 사람의 손길을 더한 디테일로 나만의 독창적인 멋을 표현하는 스타일이 주목받습니다.",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB6YzF3YmRRNXkzQVRhNmVMMDJ2LVhxbXk4TFN2WE1VMTlKdWRCTUlMTmhnX1d6VGVUbVl6SDVTZWpTZEhSRlpEMDRMZHl6Wmx0LWZEYTR2a0V2eFFBRkhZZ1lPaUVjUHdCSEJYdjNUYw?oc=5"
+        "title": "따뜻한 연말 감성의 니트 스타일링",
+        "text": "크리스마스와 연말 분위기를 연출하기에 니트 패션이 제격입니다.",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE42cFFuZFczOHVHckdmeVdldjlyejJMaDVGSzR0NTB4ZjVsZ0NJQXhaOUVBRENoQUhfeE1XeXdhYkVpS3B5VFV4S0NUYll5ZExESDRXSl9FczFWNVpacF92UHN3NEYzUkxNelUwU3FFQzdQdw?oc=5"
+      },
+      {
+        "title": "온 가족을 위한 원사이즈 패션 양말",
+        "text": "온 가족이 함께 신을 수 있는 실용적인 원사이즈 패션 양말로 일상 스타일을 완성할 수 있습니다.",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5zNk9Jc1FqNXBGWWMyWklGX19wbEczMUM1cHRVbWRpdERRSHIwNDhDVkpKd0taY1luNXRrSjdxZnpKQTdqMkpKN0V0RmF5M3hzUnVtdGIzV2RUOHpITFA0dmRUWW9PTWRDN3l3eFJKSG9FVXhDRXfSAWZBVV95cUxOd1JkV2lYaWozano4b1JsRTYtUnJic0tWTHo4NTRqWk1Rc05zTmE0amN2M0xvbWVMWUFYemRUc1ExcjR2QjVpRmVEaUZzUWUxbk5fT2dKbEhrcHl2QlNEVndXQzU0WVE?oc=5"
       }
     ],
     "blogs": [
       {
-        "title": "스킴스",
-        "summary": "킴 카다시안의 브랜드로 한섬을 통해 내년 국내 단독 매장으로 상륙할 예정입니다.",
-        "source": "서울경제TV",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMZ3hpbmIyMG5CaHNtLWhXdG1TTkFQRTBCMGJHM3JwSHlrZHFremYxVy1JSU5VOG5LMWNISTVWMm52NkVicHRhZlBQcGpKeXBGa09vVmhyR3JuOG5DMDl5dy15QWU?oc=5"
-      },
-      {
-        "title": "코오롱스포츠",
-        "summary": "디자이너 장 꼴로나와의 만남을 통해 새롭게 진화한 컬렉션을 선보였습니다.",
-        "source": "bnt뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5heEEzSzhOVUlwNTNsdEFSWlk4ZFNHUXI1RnlIV3RScFJzaWpwemZ6ck1LQUdBRWg4VDdoVno5WGdROU8ya3BONTR6MFZ3QjNOLTJhVWJUQUlScW1feEhyNnBDdW8?oc=5"
-      },
-      {
         "title": "유니클로",
-        "summary": "2조 원대 규모를 기록하며 국내 SPA 시장에서 굳건한 입지를 유지하고 있습니다.",
-        "source": "이데일리",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdjBMd2FxVHp0VHkyZFVSWWRPZWNsMk5UejZUUDlqM1NnTFgtY3MxZjllQTJ5ZjJzSGFfSGUzNW55UHR5bkdmWE1NYzRXSnNrcklQRG80eU1wSXBlYTlUUWg2OVIxX3FxdTBTV2dDQjRfdF8tZF91d3Fyb1EyLXJ5Qg?oc=5"
-      },
-      {
-        "title": "쉬인",
-        "summary": "연말 드레스와 홈파티 코스튬 등 이벤트웨어 수요를 흡수하고 있습니다.",
-        "source": "싱글리스트",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1JQ3BqQVZQZHBXNjk4TDJOQ3pTWTl3WEVKU1B1ZTZBWVNlNWxkVU9UUkhYUWl1QjU5MnlOb25XX1VKdktKM1R5Rjg2SFZ1SnplbUtEb3hmNWUzc0MxUDFuNjNaSEhBdw?oc=5"
+        "summary": "2026년 결산 결과 매출 2조 원을 돌파하며 패션 판도를 흔들었습니다.",
+        "source": "데일리한국",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zRVktaXJTanNDVUxsbkVZY2JyMWRRcDRELUMzcFl3YTFwTjlNRFFvUVVERjRmdC1DTGNzU3Zid0hTMndLNUVMWmowY2pmdEEyRDZpajRjS0dzcXBYclR0TUZ5bVp6Y3pQeVNJYXpWb9IBc0FVX3lxTE5adnV3WnBZdThSek50Tk1hV21adUlWcDllZWZsYm1iSjZOd0JkTWQ4YlFka0gzb2tldW1SQlNsVk5Pak81bkMySHNnaW5UeVM2c243R25KUW1lY1RXaEJwSHZlSlhfakE1RnhSd3dqWmJ6czQ?oc=5"
       },
       {
         "title": "무신사",
-        "summary": "중국 등 해외 시장 공략에 속도를 내며 수출 확대를 도모하고 있습니다.",
-        "source": "뉴스1",
+        "summary": "상장 추진을 본격화하는 한편 'AI 네이티브' 개발자 채용을 신입까지 넓히고 있습니다.",
+        "source": "Fashion Insight",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMSWVVQ1BoNXItbnF2RENfNlVGdXJQd05HbE9UN1paMkR4S0YwOV90dXpiUFdiZ05LQkJGZWNhdllUbEp1MEpRV1o1UWFVSlpzQWdHcFVFYk10bUhNc3hZ?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB2UnkyX0dkcXVpaWNDUkJYVDc1SHdWcGRvQ0NEVm82LTRsYWM5Q2tJdTFzcVlLa0EwQ0lYeS12T1VFUFlNSXo0YVlXZ0MxdDdVV1N0azV3?oc=5"
       },
       {
-        "title": "다이소",
-        "summary": "뷰티와 패션 부문 고속 성장에 힘입어 물류 부문에 대규모 투자를 단행했습니다.",
-        "source": "인더뉴스",
+        "title": "한국콜마",
+        "summary": "공식 유튜브 채널 '플레이콜마'로 화장품 ODM 업계 최초 유튜브 실버버튼을 획득했습니다.",
+        "source": "보건신문",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE84NXlHUFNZaG5pRFpqN2ZzYl9JY3g2U2RWQ3QyRmVsclp5aXY3SGZBbV8wZExBdkNXUzI3RXp3ZUdRcFBUb0puSVZjcnVDYjhPRm84QjBJQ0dBekJyakp4YV9FamM?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4ycmVlaWFUMWlid3A3X29tNFBmdDk0ZE5KMmQtQ19oMGtQa0VLUkc1LURrREMxdWdLVC1aUnkteUl3azBvdW9nSE1SbC1JWHV0R3BITFJXazJkaGdtaU9iUFc2SnE?oc=5"
+      },
+      {
+        "title": "논네이티브",
+        "summary": "프라그먼트와 협업해 3만7400엔 토트백을 선보이며 주목받았습니다.",
+        "source": "케이트렌디뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5OdlMtbDZ5bWp3WEtpZUNKT0sya2NVbnR5NldFQTdfc3VRaTB1UjkwWWk5ZVU5OWUxVFNGaThiNWZkUUh3ejhrTmluNVpPZWl1WmNxRmRoc05abHM0UzBiaHhOUTJhMEtmTlR0bmgzOA?oc=5"
+      },
+      {
+        "title": "무센트",
+        "summary": "미스토 그룹을 통해 대만 3호점을 오픈하며 해외 시장을 확장했습니다.",
+        "source": "패션포스트",
+        "date": "2026-12-28",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAyNXQ3UVUzQzE5Rm12REt1MnZLMVVHdUdPQ2htNW9MNmk0SDQ2LWlFYVBDOXp2M0Uxb0czUGcxNWdUMlRmLUIxUTVFUnllWXlWR2ljMXA4alNITGlJX29JV08tNmpfV0M4MUg1YVNsOWEtc1J5b2xLZw?oc=5"
+      },
+      {
+        "title": "F&F",
+        "summary": "미국 패션주의 온기와 함께 해외 매출 성장에 대한 기대를 모으고 있습니다.",
+        "source": "핀포인트뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBNWHN2d3NHdm9hVThCOGpISGxjRXU5N1ZweFp3aF8zQ2dEVUxSWDdHYnB5dllEVno1WW9VSGtRMjlkQUVGU0xLQi1IVE5UMkVTN1FGNHdqWWRwVXJGMmtSQXlCRzRiNTdmS1c2anhlUU5Oc2M?oc=5"
+      },
+      {
+        "title": "한섬",
+        "summary": "해외 매출 확대에 대한 기대감이 부각되며 주목받고 있습니다.",
+        "source": "핀포인트뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBNWHN2d3NHdm9hVThCOGpISGxjRXU5N1ZweFp3aF8zQ2dEVUxSWDdHYnB5dllEVno1WW9VSGtRMjlkQUVGU0xLQi1IVE5UMkVTN1FGNHdqWWRwVXJGMmtSQXlCRzRiNTdmS1c2anhlUU5Oc2M?oc=5"
       }
     ],
     "blog_topics": [
       {
         "type": "위시리스트",
-        "title": "[Item] 코오롱스포츠 X 장 꼴로나 컬렉션 공개! 올겨울 장바구니에 담아둔 아우터 위시리스트",
-        "text": "디자이너 장 꼴로나와 만난 코오롱스포츠 신상 라인업 중 눈여겨본 아이템을 소개해요.",
+        "title": "[Item] 익숙한데 힙해! 논네이티브 x 프라그먼트 콜라보 토트백 위시리스트 구경하기",
+        "text": "논네이티브와 프라그먼트 협업 토트백 디자인을 소개해요.",
         "tags": [
-          "#코오롱스포츠",
-          "#장꼴로나",
-          "#겨울패션",
-          "#패딩추천",
+          "#논네이티브",
+          "#프라그먼트",
+          "#토트백",
           "#위시리스트"
         ],
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5heEEzSzhOVUlwNTNsdEFSWlk4ZFNHUXI1RnlIV3RScFJzaWpwemZ6ck1LQUdBRWg4VDdoVno5WGdROU8ya3BONTR6MFZ3QjNOLTJhVWJUQUlScW1feEhyNnBDdW8?oc=5",
-        "draft": "안녕하세요! 챙이입니다 :) ₊˚⊹♡ 이제 진짜 겨울이 온 것처럼 날씨가 확 추워졌는데요ㅠ 다들 올겨울 아우터 장만하셨나요~? 저는 요즘 위시리스트 채우느라 바쁜데, 이번에 눈에 확 들어온 신상 소식이 있어서 바로 들고 왔어요✨ 바로 코오롱스포츠와 디자이너 장 꼴로나의 만남인데요!!\n\n✨ 코오롱스포츠 X 장 꼴로나 컬렉션 공개!\n얼마 전 코오롱스포츠가 디자이너 장 꼴로나와 만나 새롭게 진화한 컬렉션을 공개했다고 하더라구요! 두 브랜드와 디자이너의 조합 자체가 넘 신선해서 소식 보자마자 궁금증이 확 생겼어요ㅎㅎ [컬렉션 공식 화보] [컬렉션 핵심 특징 정리]\n\n▶ 올겨울 장바구니에 담아둔 아우터 위시리스트\n이번 신상 라인업 중에서 특히 겨울 데일리룩으로 활용하기 좋을 것 같은 아우터들을 눈여겨보고 있는데요! 아직 직접 입어본 건 아니지만 사진으로만 봐도 코디하기 넘 예쁠 거 같더라구요⋆ ˚｡⋆˚ [위시리스트 제품명] [가격 확인] [컬러 및 사이즈 정보]\n\n✨ 실제로 보고 싶은 포인트 체크!\n겨울 패딩이나 아우터는 직접 입어봤을 때 핏이랑 보온성이 진짜 중요하잖아요ㅠㅜ 조만간 시간 내서 실물도 한번 체크해보고 싶어요! [실제 착용감 확인] [내 착용 사진] [매장 정보]\n\n여러분도 올겨울 패딩이나 아우터 위시리스트 고민 중이시라면 이번 컬렉션 한번 살펴보시는 것도 좋을 거 같아요! 그럼 오늘도 감기 조심하시고 예쁜 하루 보내세요❤️\n\n#코오롱스포츠 #장꼴로나 #겨울패션 #패딩추천 #위시리스트"
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5OdlMtbDZ5bWp3WEtpZUNKT0sya2NVbnR5NldFQTdfc3VRaTB1UjkwWWk5ZVU5OWUxVFNGaThiNWZkUUh3ejhrTmluNVpPZWl1WmNxRmRoc05abHM0UzBiaHhOUTJhMEtmTlR0bmgzOA?oc=5",
+        "draft": "안녕하세요! 챙이입니다 :) ₊˚⊹♡\n\n요즘 예쁜 가방 없나 둘러보던 중 완전 취향 저격하는 콜라보 소식을 발견했는데요✨ 바로 논네이티브(nonnative)와 프라그먼트(fragment design)의 협업 토트백이에요!\n\n평소 힙한 스트릿 무드나 미니멀한 감성 좋아하시는 분들이라면 보자마자 눈길이 갈 수밖에 없는 아이템이랍니다ㅎㅎ\n\n▶ 논네이티브 x 프라그먼트 콜라보 토트백\n이번 협업 토트백은 3만 7,400엔으로 출시된 제품인데요! 어디서 본 듯 익숙한 형태인데도 프라그먼트 특유의 무드와 논네이티브 감성이 더해지니까 완전 색다르고 힙해 보이더라구요~ [소재 및 디테일 확인]\n\n데일리로 툭 걸치기 좋은 실루엣이라 캐주얼한 착장 어디에나 찰떡일 것 같아요!\n\n▶ 챙이의 위시리스트 코디 추천\n이런 감각적인 토트백은 오버핏 코트나 편안한 플리스 셋업에 무심하게 들어주는 게 제일 멋스러운 거 아시죠?⋆ ˚｡⋆˚\n\n블랙이나 모노톤 착장에 포인트로 들어주면 꾸안꾸 느낌 제대로 살릴 수 있을 것 같아요! [사이즈 정보]\n\n오늘도 놀러 와주셔서 넘 감사드리구요! 다들 감기 조심하시구 다음 위시리스트로 또 만나요 ‧₊˚\n\n#논네이티브 #프라그먼트 #토트백 #위시리스트"
       },
       {
         "type": "오늘의 키워드",
-        "title": "[info] SPA전쟁 속 돌고 돌아 유니클로? 탑텐부터 무신사까지 요즘 뜨는 겨울 패션 모음",
-        "text": "치열해진 SPA 경쟁 속에서 겨울 데일리룩으로 활용하기 좋은 알짜배기 기본템을 짚어봐요.",
+        "title": "[info] [2026 패션결산] 유니클로 2조 돌파부터 무신사까지, 올해 패션 트렌드 총정리",
+        "text": "유니클로와 무신사로 돌아보는 2026년 패션계 소식입니다.",
         "tags": [
-          "#SPA전쟁",
+          "#패션결산",
           "#유니클로",
-          "#탑텐",
-          "#겨울패션",
-          "#겨울기본템"
+          "#무신사",
+          "#2026패션"
         ],
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QdUtiSC1DNkJUUVVremw3aWY2QVN3VUo4VXhTUWxDMzNQT2VYUXpybVgta3FGdWpwUkdEUnk0V2I5WWdENktja1BlVTF0OGtaTU5sSjB3?oc=5",
-        "draft": "안녕하세요! 챙이입니다❤️ ⋆｡˚ ☁︎ 요즘 날씨가 점점 추워지면서 다들 겨울 옷 쇼핑 많이 하실 거 같은데요! 저도 겨울 데일리룩에 입을 기본템들 찾아보다가 요즘 패션계 흐름이 넘 흥미로워서 정리해봤어요ㅎㅎ 바로 치열해진 SPA 전쟁 이야기입니다!!\n\n✨ 돌고 돌아 다시 유니클로? 요즘 SPA 브랜드 흐름\n최근 기사를 보니까 한국 소비자들이 돌고 돌아 다시 유니클로를 찾는 분위기가 있다고 하더라구요! 반면에 국내 대표 SPA 브랜드인 탑텐이랑 무신사는 해외로 눈을 돌리고 있다는 소식도 눈에 띄었어요! 진짜 브랜드마다 움직임이 엄청나더라구요⋆ ˚｡⋆˚ [관련 뉴스 요약 이미지]\n\n▶ 겨울 데일리룩, 알짜배기 기본템 고르기\n이렇게 SPA 브랜드 경쟁이 치열해질수록 저희 같은 소비자 입장에서는 겨울에 매일 손이 가는 기본템을 고를 선택지가 넓어져서 넘 좋은 거 같아요!! 저도 겨울마다 활용도 높은 기본템 위주로 찾아보게 되더라구요ㅎㅎ [브랜드별 추천 기본템] [가격 확인]\n\n✨ 쇼핑 전 미리 체크해둘 포인트!\n아직 매장에 다 가보진 못해서 조만간 직접 둘러보면서 소재랑 핏을 꼼꼼히 비교해보려구요! 기본템일수록 두께감이나 촉감이 중요하잖아요ㅠㅜ [소재 및 두께감 확인] [사이즈 정보] [내 코디 사진]\n\n가성비 좋은 겨울 데일리룩 기본템 찾고 계신 분들께 작은 참고가 되었으면 좋겠네요! 오늘도 따뜻한 하루 보내시고 다음 포스팅에서 또 만나요~ ₊˚⊹♡\n\n#SPA전쟁 #유니클로 #탑텐 #겨울패션 #겨울기본템"
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zRVktaXJTanNDVUxsbkVZY2JyMWRRcDRELUMzcFl3YTFwTjlNRFFvUVVERjRmdC1DTGNzU3Zid0hTMndLNUVMWmowY2pmdEEyRDZpajRjS0dzcXBYclR0TUZ5bVp6Y3pQeVNJYXpWb9IBc0FVX3lxTE5adnV3WnBZdThSek50Tk1hV21adUlWcDllZWZsYm1iSjZOd0JkTWQ4YlFka0gzb2tldW1SQlNsVk5Pak81bkMySHNnaW5UeVM2c243R25KUW1lY1RXaEJwSHZlSlhfakE1RnhSd3dqWmJ6czQ?oc=5",
+        "draft": "안녕하세요! 챙이입니다 :) ⋆｡˚ ☁︎\n\n어느덧 한 해를 마무리하는 시기가 다가왔는데요~ 이번에는 2026년 한 해 동안 패션계를 뜨겁게 달궜던 주요 이슈들을 정리해보려고 해요!\n\n올해는 유독 패션 유통과 플랫폼 시장의 판도 변화가 눈에 띄었는데요! 어떤 굵직한 소식들이 있었는지 핵심만 쏙쏙 알려드릴게요ㅎㅎ\n\n▶ 유니클로의 독주! 연매출 2조 돌파\n첫 번째 키워드는 바로 유니클로인데요! 유니클로가 무려 연매출 2조를 돌파했다고 해요!! 기본템부터 트렌디한 콜라보 라인업까지 탄탄하게 갖추면서 소비자들의 선택을 꾸준히 이끌어낸 결과인 것 같아요 ⭐️ [대표 인기 라인업]\n\n▶ 무신사의 상장 추진과 플랫폼 시장\n두 번째는 국내 대표 패션 플랫폼 무신사의 상장 추진 소식입니다! 다양한 입점 브랜드와 탄탄한 팬덤을 기반으로 꾸준히 몸집을 키워가고 있는데요. 앞으로 국내 패션 생태계에 어떤 변화를 가져올지 정말 기대되더라구요!\n\n올해 패션계 흐름을 보니 가성비 기본템과 플랫폼 중심의 소비가 여전히 대세였던 것 같아요! 여러분은 올해 어떤 브랜드를 제일 자주 찾으셨나요? ₊˚⊹♡\n\n#패션결산 #유니클로 #무신사 #2026패션"
       },
       {
         "type": "검색 잘 되는 카테고리",
-        "title": "[info] 투박함 싹 뺀 요즘 다운 재킷 코디! 일상복부터 연말 파티룩까지 아우터 돌려입기",
-        "text": "캐주얼을 넘어 드레시한 파티룩까지 소화하는 최신 다운 재킷 스타일링 팁을 알려드려요.",
+        "title": "[info] 2027 새해 데일리룩 치트키! 포인트 주기 좋은 레드 니트 & 코디 모음",
+        "text": "연말연시 옷장에 생기를 더하는 레드 컬러 코디법을 알아봐요.",
         "tags": [
-          "#다운재킷",
-          "#패딩코디",
-          "#겨울아우터",
-          "#파티룩",
-          "#겨울데일리룩"
+          "#레드니트",
+          "#새해코디",
+          "#데일리룩",
+          "#겨울코디"
         ],
-        "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQU1c5SklobXkzWFAwaXYyM2M3eGhaWlNQU0MwbTkxNkh2X00yalVhajV3Xzh1Y3lDblV4Ymw3SVNEM0dpRExTMjVFZHktWHRjOUFwRENPR0FobDZKY09FWXJhdnNHanJDM0xkSGxoVktWUEdCQlNTLVh6RDUxN2FyWjV6dkhuY2JMVDdKbHN4TTF1MWNSVW9QaE5BV2xORWZTZFpXUkNwcy02LUJoYmJlaUZKckx3TWJVM3k0TGtEUmJuNVNHUkV1cWxRWTJlRmt3YlRoN25RUFpTVTJ0SDQtUkpMY3BqZDJqTThhTzd3V1ppRnFISVNhRnFvd3JhdWFJWVBMZ0tSVVlqeUtvMUFnM1UtQl96WFh4S3lycG54UUZxX0k?oc=5",
-        "draft": "안녕하세요! 챙이입니다 :) ✨ 한겨울 필수템 하면 역시 따뜻하고 포근한 다운 재킷이 제일 먼저 떠오르는데요~ 예전에는 패딩이나 다운 재킷 하면 무조건 편하고 캐주얼하게만 입는 느낌이었잖아요! 근데 요즘은 분위기가 완전 달라졌더라구요!!\n\n✨ 일상복 넘어 파티룩까지! 다운 재킷의 변신\n최근 기사를 보니까 요즘 다운 재킷이 일상복을 넘어서 드레시한 파티룩까지 소화할 정도로 이유 있는 변신을 하고 있다고 해요! 투박함을 싹 뺀 스타일이 많아져서 겨울 아우터 돌려입기 하기에 진짜 딱이겠더라구요ㅎㅎ [트렌드 참고 화보]\n\n▶ 캐주얼부터 연말 파티룩까지 코디 팁!\n평소 데일리룩에는 편한 팬츠랑 캐주얼하게 매치하고, 연말 모임이나 특별한 날에는 드레시한 원피스나 스커트 위에 걸쳐주면 한 벌로도 완전히 다른 무드를 낼 수 있을 거 같아요! 생각만 해도 넘 예쁘지 않나요ㅠㅜ [추천 다운 재킷 제품명] [가격 확인]\n\n✨ 아우터 고를 때 체크할 부분!\n드레시한 룩에도 잘 어울리려면 실루엣이나 기장감, 무게감이 중요할 거 같아서 저도 이것저것 비교해보는 중이에요! [소재 및 충전재 확인] [사이즈 정보] [실제 착용샷 및 코디]\n\n올겨울엔 다운 재킷 하나로 데일리부터 연말룩까지 다양하게 돌려입기 해보시는 것도 넘 추천드려요! 감기 조심하시고 오늘도 예쁜 하루 보내세요❤️\n\n#다운재킷 #패딩코디 #겨울아우터 #파티룩 #겨울데일리룩"
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8tNndpVEtHY3R3MmVjc1g2NlpORDB2UVJvTzRNY1ZZZ1ZEY1hQUzV5ZmFxQVUzZXRLTmhjeFpqRzhEZEZBbGZyd1BoRmtISlNXVDBSdGtMenhQdw?oc=5",
+        "draft": "안녕하세요! 챙이입니다❤️\n\n날씨가 쌀쌀해지면서 새해 데일리룩 고민하시는 분들 많으시죠? 무채색 가득한 겨울 옷장에 포인트 하나만 싹 더해도 분위기가 확 달라지는데요!\n\n오늘은 2027 새해 패션의 치트키로 떠오른 '레드 니트' 코디 팁을 소개해드리려고 해요 :) ₊˚.\n\n▶ 옷장에 활력을 주는 레드 컬러 니트\n새해에는 역시 기분 전환 겸 산뜻한 컬러를 찾게 되잖아요! 화사한 레드 컬러는 얼굴빛을 환하게 밝혀줘서 사진도 정말 잘 나오는 거 아시죠? ‧₊˚ 기본 라운드넥부터 루즈핏 터틀넥까지 취향에 맞게 고르기 딱 좋아요. [추천 브랜드 및 가격대 확인]\n\n▶ 실패 없는 새해 데일리룩 스타일링\n강렬한 레드 컬러가 부담스러우신 분들은 차콜 슬랙스나 데님 팬츠와 매치해보세요! 톤다운된 하의가 레드의 쨍한 느낌을 부드럽게 눌러줘서 힙하고 센스 있는 룩이 완성된답니다⋆ ˚｡⋆˚ [신발 및 잡화 코디 팁]\n\n새해를 맞아 포근하면서도 생기 넘치는 레드 니트로 특별한 하루를 시작해보는 건 어떨까요? 오늘도 예쁜 하루 보내세요 ₊˚⊹♡\n\n#레드니트 #새해코디 #데일리룩 #겨울코디"
       },
       {
         "type": "셀럽",
-        "title": "[info] 킴 카다시안 '스킴스' 드디어 한국 상륙? 한섬 단독 매장 오픈 소식과 인기 라인업 정리",
-        "text": "킴 카다시안의 화제 브랜드 스킴스의 국내 상륙 소식과 미리 체크할 아이템을 전해요.",
+        "title": "[info] 포근한 크리스마스 무드! 노현우 착장으로 본 연말 니트 패션 스타일링",
+        "text": "노현우의 감성적인 니트 패션 연출법과 코디 팁을 전해요.",
         "tags": [
-          "#킴카다시안",
-          "#스킴스",
-          "#한섬",
-          "#스킴스매장",
-          "#언더웨어"
+          "#노현우",
+          "#노현우패션",
+          "#니트코디",
+          "#남자니트"
         ],
-        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMZ3hpbmIyMG5CaHNtLWhXdG1TTkFQRTBCMGJHM3JwSHlrZHFremYxVy1JSU5VOG5LMWNISTVWMm52NkVicHRhZlBQcGpKeXBGa09vVmhyR3JuOG5DMDl5dy15QWU?oc=5",
-        "draft": "안녕하세요! 챙이입니다 :) (๑>◡<๑) ₊˚⊹♡ 해외 셀럽 패션이나 핫한 브랜드 소식 좋아하시는 분들이라면 진짜 반가워할 소식 들고 왔어요!! 바로 전 세계적으로 화제인 킴 카다시안의 브랜드 '스킴스(SKIMS)' 이야기인데요✨\n\n✨ 킴 카다시안 '스킴스' 내년 국내 상륙 소식!\n기사를 보자마자 너무 반가워서 눈이 번쩍 뜨였는데요! 킴 카다시안의 '스킴스'가 내년에 드디어 국내에 상륙한다고 해요!! 게다가 한섬 단독 매장으로 오픈한다는 소식까지 전해져서 벌써부터 기대감이 엄청나더라구요ㅎㅎ [관련 보도 이미지]\n\n▶ 매장 오픈 전 미리 체크할 인기 라인업\n그동안 해외에서만 만나볼 수 있었던 브랜드라 한국 매장이 열리면 어떤 아이템부터 구경할지 벌써 설레는데요ㅠㅜ 언더웨어를 비롯해 화제가 되었던 인기 라인업 위주로 미리 리스트업 해두고 있어요! [인기 라인업 정리] [예상 가격 확인]\n\n✨ 국내 매장 오픈 시 확인하고 싶은 포인트!\n아무래도 직접 보고 고를 수 있게 되면 소재감이나 핏을 꼭 확인해보고 싶어요! 특히 해외 브랜드는 사이즈 선택이 중요하니까 매장 오픈하면 꼼꼼히 체크해봐야겠어요ㅎㅎ [매장 위치 및 오픈 일정 확인] [사이즈 정보] [방문 후기 추가]\n\n오픈 소식 뜨면 저도 꼭 구경 가보고 싶네요! 또 새로운 패션 소식 있으면 빠르게 정리해서 들고 올게요~ 오늘도 읽어주셔서 감사합니다❤️\n\n#킴카다시안 #스킴스 #한섬 #스킴스매장 #언더웨어"
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE42cFFuZFczOHVHckdmeVdldjlyejJMaDVGSzR0NTB4ZjVsZ0NJQXhaOUVBRENoQUhfeE1XeXdhYkVpS3B5VFV4S0NUYll5ZExESDRXSl9FczFWNVpacF92UHN3NEYzUkxNelUwU3FFQzdQdw?oc=5",
+        "draft": "안녕하세요! 챙이입니다 :) ₊˚⊹♡\n\n연말이 다가오면 괜히 크리스마스 분위기 가득한 따뜻한 룩을 찾게 되는데요! 최근 스타트렌드 연말 정상에 오르며 큰 사랑을 받고 있는 노현우 님의 감성적인 니트 패션이 눈에 띄더라구요✨\n\n포근하고 훈훈한 무드를 완벽하게 보여줘서 이번 연말 데일리룩 참고하기에 딱이었어요!\n\n▶ 포근한 크리스마스 무드 가득한 니트\n노현우 님이 선보인 착장은 크리스마스 특유의 아늑한 감성이 돋보였는데요! 소재감 자체가 포근해서 보기만 해도 따뜻해지는 느낌이 들더라구요ㅎㅎ [착용 니트 정보 및 가격대]\n\n과하지 않으면서도 계절감을 듬뿍 담아내서 연말 모임 룩으로도 손색없어 보였어요!\n\n▶ 감각적인 연말 니트 스타일링 포인트\n이런 무드의 니트는 편안한 슬랙스나 코듀로이 팬츠와 매치했을 때 특유의 부드러운 분위기가 배가되는데요! 단정한 코트 안에 이너로 매치해주면 보온성과 스타일을 둘 다 잡을 수 있답니다 ⋆ ˚｡⋆˚ [내 추천 코디 조합]\n\n올겨울엔 포근한 니트 하나로 훈훈한 연말 분위기를 연출해보시면 좋을 것 같아요! 다음에도 핫한 셀럽 스타일링 소식 들고 올게요 ‧₊˚\n\n#노현우 #노현우패션 #니트코디 #남자니트"
       }
     ]
   },
   "economy": {
     "keywords": [
-      "#코스피급락",
-      "#AI경제전환",
-      "#민생소비위축",
-      "#반도체양극화",
-      "#개인정보유출"
+      "#소상공인지원",
+      "#글로벌증시",
+      "#반도체수출규제",
+      "#무역적자",
+      "#지역경제"
     ],
     "summary": [
       {
-        "title": "글로벌 충격과 증시 급락",
-        "text": "미·이란 전쟁 여파로 코스피가 반토막 나고 세계경제가 휘청였으며, 반도체만 일주일 새 4.4% 하락했습니다.",
-        "subtitle": "기사 4건 · OBC 뉴스 외",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFdjBHaUNHOUhZWWVBc0hTN3pWSXJ5Z1hvb2x6djNjZjI4M3lqQ21zTEtJZUtJMkpZU25maWJ3eHJucmFOM0tZODBXV0hJcTZHNUJtLS1rV3BjUQ?oc=5"
+        "title": "글로벌 증시 및 통상",
+        "text": "미국 증시가 쿠바 공습과 반도체 규제 우려로 하락하고, AI 설비투자 여파로 미국의 상품 무역적자가 사상 최대를 기록했습니다.",
+        "subtitle": "기사 3건 · 뉴스투데이 외",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LcjM4US05WFgzQnc3bVJOOWRVeDFQUHg1RzMwNWF6YURUT21mSDhkWWw5SXVlRU5GOG1tbjBhNTJzb1ItQ1ZCU1lfbUlmVmxWVEZDdmVEa3hyaGRibmc?oc=5"
       },
       {
-        "title": "내년 전망과 대외 변수",
-        "text": "반도체 훈풍에도 양극화가 우려되는 가운데, 중국 성장률 의문과 미국 301조 보고서 대응 과제가 제기됐습니다.",
-        "subtitle": "기사 6건 · Chosunbiz 외",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE55R1ROTWE4dGZremJUXzhVMzdCZnlUMHgyRmd3N05hMHZmVkthYk8tb1VwSDllamExZDhDdHZkTjdjQWotX2tFVW9MaTRTUndWRU1GQXkwQ2tCMV9XMmtjTjEtbzZSS00?oc=5"
+        "title": "민생·소상공인 지원",
+        "text": "내년 소상공인 지원에 8.5조 원이 투입되며 건강검진 지원 및 청년 폐업 보장 등 민생 안정 대책이 추진됩니다.",
+        "subtitle": "기사 2건 · 국민기자뉴스 외",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBhSWF0aVU2Q3BkTnlUM1F1QThjN0RYUDlIblBiUlV2cXVnaUpXbHNTMldOYm1xSGVDSGdQNm9Cbmw5SnZ0Q2JkcTVxMUl4Z2hoR3p6WUtVWXpNVmRsaWFrOHdycmhCQQ?oc=5"
       },
       {
-        "title": "AI 전환과 산업계 동향",
-        "text": "AI 원천기술과 에이전트 경제가 주목받는 한편, 현대차 해외 생산 확대로 부품업계 일감 비상이 걸렸습니다.",
-        "subtitle": "기사 6건 · 뉴스데일리 외",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NODRidjgzeXNoWmdZYWlzS0kzanUweVRubHc4Ynk2OFlXYm4zam9PTEgySlc1NWpycmc1NFptUFJiaGhDQmdTRmxXVDZfcEEySDJwYWpR?oc=5"
+        "title": "반도체 및 원자재",
+        "text": "중국의 대일 희토류 수출 제한과 국내 반도체 기업들의 미국 장비 반입 허가 시한 임박 등 글로벌 통상 변수가 부각되었습니다.",
+        "subtitle": "기사 2건 · 뉴스버스 외",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1IQUdIblQxN3VjQVg4UE9ITUpEYURkOGlaYUdpWUlJVHFOQklsdHFrelVVYXlwRjJlSEduZTNZSkpzOXkxdHdibllOZmczTlZ0eXNMSlhQMGNOZ0hHVmtLNlNKZE5KbEhkZ0HSAW5BVV95cUxQVFlucXdGUURLYklJZXNxOVI4dWpVbXhrM2sydkZUSGkxRzlvczdmejR0YkdraEZPQXFYMlJ0c1YtRzQ1MjhqYXFwc29yQlA0R2xUWEZ5eW9qWnQwMTFHZFk4VloyMlU3OUJvVFBydw?oc=5"
       },
       {
-        "title": "민생 위축과 외식물가 상승",
-        "text": "연말특수 실종으로 기업 경기 먹구름이 예고됐고, 전남광주 소비심리 하락과 양산 외식물가 상승이 나타났습니다.",
-        "subtitle": "기사 4건 · 강원도민일보 외",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYeElNZ0VhRDcwQmtUbzZhRXMzNDI3YzBkOGpSWERnRTFHMXRteG9MMjdIdFR4ZVZGTks1UlRSUUVCZmhpUzNwY0lSckJPVGhOUWF1eUd0ZUpJMkFPUk1KclYwcklNcjFWOHBmY2xnMA?oc=5"
+        "title": "지역 산업 인프라",
+        "text": "인천 남동산단 기반시설 정비 완료와 부산·여수광양 등 주요 지역의 경제 지도 재편 및 협력체계 구축이 진행 중입니다.",
+        "subtitle": "기사 3건 · 동아일보 외",
+        "url": "https://www.yna.co.kr/view/AKR20261229018600065"
       },
       {
-        "title": "기업 보안과 지역경제 과제",
-        "text": "투썸플레이스 임직원 정보 유출이 확인됐고, 당진 경제자유구역 확정과 조달 3일 특례 부활 요구가 나왔습니다.",
-        "subtitle": "기사 7건 · 대전MBC 외",
-        "url": "https://www.yna.co.kr/view/AKR20261228022700030"
+        "title": "기업 경기 및 친환경",
+        "text": "기업 경기 전망이 내수 부진 우려로 두 달째 하락한 가운데, 독일은 대규모 수소 파이프라인 건설에 착수했습니다.",
+        "subtitle": "기사 2건 · https://www.climatepol.com/ 외",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBhVG90cG81X0dsRk84RGk4aEs0RktWVDFXbUg4cWJlYnpjY1VoMDFrS3djUVk3Nll1dzZhNnJKVGJXaEg1MG1Ia1VaSUpUeTgyd05heF9KaUNwSjVRTHlEYlFQeUtvYTkxUk9BQQ?oc=5"
       }
     ],
     "news": [
       {
-        "title": "9000피 뚫고 반토막 난 코스피… 美-이란 전쟁에 세계경제 휘청",
-        "summary": "미국과 이란의 전쟁 여파로 세계경제가 흔들리는 가운데, 9000피를 뚫었던 코스피가 반토막 수준으로 떨어졌습니다.",
+        "title": "[경제포커스] 내년 소상공인 지원 8.5조…건강검진 10만원·청년 폐업 최대 2천만원 보장",
+        "summary": "정부가 내년 소상공인을 위해 8.5조 원 규모의 지원을 집행하며 건강검진과 청년 폐업 보장 혜택을 제공합니다.",
         "points": [
-          "코스피가 9000피를 뚫은 뒤 반토막이 났습니다.",
-          "미국과 이란 전쟁으로 인해 세계경제가 휘청이고 있습니다.",
-          "동아일보는 12월 28일 이 같은 코스피 급락과 세계경제 위기 상황을 보도했습니다."
+          "내년 소상공인을 대상으로 총 8.5조 원 규모의 지원이 추진됩니다.",
+          "소상공인 건강검진 지원금 10만 원이 반영되었습니다.",
+          "청년 폐업 시 최대 2천만 원을 보장하는 내용이 포함되었습니다."
         ],
-        "source": "동아일보",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE45VDFEenJFUDZyZktsWTFvUEpneTBjWUFkVlhiSW1ZWXByVWhyVUF1LTNORERtZ0h5ZUJuTEpzRmcwZFd6bmJObGJuZkVwRmhMa1BwTjJxN2NFU1ZmSWpDQ2dLajBmNzNZaU9GS3ZSeUtZNG1uN0HSAWZBVV95cUxOOXVkOVlmUkxVTDVMU3hOVnRiRHEzakw5Zi1WM2M2cVZleHV3aTNiY3dLTnF0Xy1oZnNfand3ZC1yX2t4VzJWdHk4SkFMeE1hQWtDbEpaNHVWa25rQ0YzMlNvc3pGUUE?oc=5"
+        "source": "포커스데일리",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBhSWF0aVU2Q3BkTnlUM1F1QThjN0RYUDlIblBiUlV2cXVnaUpXbHNTMldOYm1xSGVDSGdQNm9Cbmw5SnZ0Q2JkcTVxMUl4Z2hoR3p6WUtVWXpNVmRsaWFrOHdycmhCQQ?oc=5"
       },
       {
-        "title": "투썸플레이스 전·현직 임직원 정보 유출…주민번호·급여 포함",
-        "summary": "투썸플레이스의 전·현직 임직원 개인정보가 외부로 유출된 사실이 28일 확인됐으며, 여기에는 주민번호와 급여가 포함됐습니다.",
+        "title": "[N2 모닝 경제 브리핑-12월 29일] 美 증시, 쿠바 공습·반도체 수출규제 우려에 3대 지수 하락…나스닥 0.38%↓",
+        "summary": "미국 증시는 쿠바 공습과 반도체 수출규제 우려 등의 악재로 3대 지수가 모두 하락 마감했습니다.",
         "points": [
-          "투썸플레이스 전·현직 임직원의 개인정보가 외부로 유출된 것으로 28일 확인됐습니다.",
-          "유출된 개인정보에는 주민번호와 급여 내용이 포함됐습니다.",
-          "서울에서 연합뉴스 한주홍 기자가 해당 개인정보 유출 사실을 전했습니다."
+          "미국 증시의 3대 지수가 동반 하락세를 기록했습니다.",
+          "쿠바 공습과 반도체 수출규제 관련 우려가 시장에 부정적인 영향을 미쳤습니다.",
+          "나스닥 지수는 0.38% 하락 마감했습니다."
+        ],
+        "source": "뉴스투데이",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LcjM4US05WFgzQnc3bVJOOWRVeDFQUHg1RzMwNWF6YURUT21mSDhkWWw5SXVlRU5GOG1tbjBhNTJzb1ItQ1ZCU1lfbUlmVmxWVEZDdmVEa3hyaGRibmc?oc=5"
+      },
+      {
+        "title": "[국제경제 흐름 읽기] AI 설비투자 영향 미국 11월 상품 무역적자 사상최대",
+        "summary": "AI 설비투자가 확대되면서 미국의 11월 상품 무역적자가 사상 최대치를 기록했습니다.",
+        "points": [
+          "미국의 11월 상품 무역적자가 사상 최대 규모로 나타났습니다.",
+          "인공지능(AI) 관련 설비투자가 이번 무역적자 확대에 영향을 미쳤습니다.",
+          "국제 경제 흐름에서 미국의 상품 무역 수지 악화가 주요 지표로 확인되었습니다."
+        ],
+        "source": "포커스온경제",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9wMUczU3lYd0xzYnY0VmhfaDlJYmVoSU5wRVRNV0tvN1FmeVNhSW84NHdWWW9sWTYtcThYcFBHYmZMdVA4MFdFUmFiTEZMbHNGOU4tUWN3cWhiZi11WTRj?oc=5"
+      },
+      {
+        "title": "[경제 PICK] 삼성전자·SK하이닉스에 남은 또 다른 시한…31일 끝나는 美 장비 반입 허가",
+        "summary": "삼성전자와 SK하이닉스에 적용되는 미국의 장비 반입 허가가 31일 종료를 앞두고 있습니다.",
+        "points": [
+          "삼성전자와 SK하이닉스가 미국의 장비 반입 허가 시한 종료를 앞두고 있습니다.",
+          "해당 미국 장비 반입 허가의 만료 시한은 12월 31일입니다.",
+          "국내 주요 반도체 기업들에 또 다른 시한이 다가오고 있습니다."
+        ],
+        "source": "데일리25",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0wMVRBaWxSVkJ4eVZpNm0xd0xQb0JjeG5FdTgzbkpfX2kyN1d5eVl2Qk9ZQWZmQmpta1psakwzam5iS3dNNG11d2xZcnRlWlMwblJPckhiNjJ0RzhOZkhvWGFaYm1RcGZ6ZDhkYkF3?oc=5"
+      },
+      {
+        "title": "인천 남동산단 기반시설 정비 완료…문화·여가 인프라 확충",
+        "summary": "인천시가 남동국가산단의 노후 기반시설 정비와 근로환경 개선 사업을 완료했습니다.",
+        "points": [
+          "인천시는 남동국가산업단지의 노후 기반시설 정비와 근로환경 개선을 완료했습니다.",
+          "해당 사업은 2022년부터 본격적으로 추진되어 이달 마무리되었습니다.",
+          "문화와 여가 인프라 확충 사업이 산단 내에 함께 진행되었습니다."
         ],
         "source": "연합뉴스",
-        "date": "2026-12-28",
-        "url": "https://www.yna.co.kr/view/AKR20261228022700030"
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229018600065"
       },
       {
-        "title": "내년 경제, 반도체 훈풍에도 양극화…민생회복 과제",
-        "summary": "내년 경제는 반도체 분야의 훈풍에도 불구하고 양극화가 나타날 것으로 보이며, 이에 따른 민생회복이 과제로 꼽혔습니다.",
+        "title": "[오늘의 경제뉴스] 中 희토류 대일 수출 제한…삼성전기·삼화콘덴서 수혜 기대",
+        "summary": "중국이 일본에 대한 희토류 수출을 제한하면서 국내 전자부품 기업들의 수혜가 전망됩니다.",
         "points": [
-          "내년 경제에서 반도체 부문에 훈풍이 불 것으로 전망됐습니다.",
-          "반도체 훈풍에도 불구하고 경제 내 양극화가 발생할 것으로 나타났습니다.",
-          "연합뉴스TV는 12월 28일 민생회복이 내년 경제의 과제라고 전했습니다."
-        ],
-        "source": "연합뉴스TV",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE55R1ROTWE4dGZremJUXzhVMzdCZnlUMHgyRmd3N05hMHZmVkthYk8tb1VwSDllamExZDhDdHZkTjdjQWotX2tFVW9MaTRTUndWRU1GQXkwQ2tCMV9XMmtjTjEtbzZSS00?oc=5"
-      },
-      {
-        "title": "[오늘의 경제뉴스] 현대차 해외 생산 확대…국내 자동차 부품업계 일감 '비상'",
-        "summary": "현대차가 해외 생산을 확대함에 따라 국내 자동차 부품업계의 일감에 비상이 걸렸습니다.",
-        "points": [
-          "현대차가 해외 생산을 확대하는 움직임을 보이고 있습니다.",
-          "현대차의 해외 생산 확대로 인해 국내 자동차 부품업계 일감에 비상이 걸렸습니다.",
-          "뉴스버스는 12월 28일 오늘의 경제뉴스를 통해 이 같은 자동차 부품업계 소식을 전했습니다."
+          "중국 정부가 일본을 상대로 희토류 수출 제한 조치를 단행했습니다.",
+          "이번 조치로 인해 삼성전기와 삼화콘덴서의 수혜가 기대되고 있습니다.",
+          "글로벌 소재 공급망 변화에 따른 관련 기업 영향이 주목받고 있습니다."
         ],
         "source": "뉴스버스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9NZjhLQWJRc1pURFpsdDFJWVFQT0lXbVZLelF1WjAxZFYtU3BFakJ5dUtSMU1VbkJsdU13TXZocU1zdWNtZTdVUVhNRVhySVhnSGZHMG95alBuRW5fbVI1UEpHU1JiV1lWX2fSAW5BVV95cUxOMXl0VklfMUpfLTYtS0xmQno2bnMzOHkzdzJEM3czMURlSHdLOVJ5N0tIZTNjUWh0SUJiZmd1OWZWcGplMFFHZTNqclhmcEJxX0piNlVYMWpLYkxLaGdmcGt6SXlaTXpLYWx6U3k5UQ?oc=5"
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1IQUdIblQxN3VjQVg4UE9ITUpEYURkOGlaYUdpWUlJVHFOQklsdHFrelVVYXlwRjJlSEduZTNZSkpzOXkxdHdibllOZmczTlZ0eXNMSlhQMGNOZ0hHVmtLNlNKZE5KbEhkZ0HSAW5BVV95cUxQVFlucXdGUURLYklJZXNxOVI4dWpVbXhrM2sydkZUSGkxRzlvczdmejR0YkdraEZPQXFYMlJ0c1YtRzQ1MjhqYXFwc29yQlA0R2xUWEZ5eW9qWnQwMTFHZFk4VloyMlU3OUJvVFBydw?oc=5"
       },
       {
-        "title": "조달청은 ‘4시간’인데 지자체·공기업은 ‘5일’… 1조 2,700억 묶인 ‘3일 특례’ 부활 시급",
-        "summary": "조달청은 4시간 걸리는 반면 지자체와 공기업은 5일이 소요돼 1조 2,700억이 묶여 있으며, ‘3일 특례’ 부활이 시급하다는 지적이 나왔습니다.",
+        "title": "기업 경기 전망 두 달째 하락…“내수 걱정” 1순위",
+        "summary": "기업들의 경기 전망이 2개월 연속 하락세를 나타냈으며 내수 부진이 가장 큰 걱정거리로 꼽혔습니다.",
         "points": [
-          "처리 기간이 조달청은 4시간인 데 비해 지자체와 공기업은 5일이 소요되고 있습니다.",
-          "이로 인해 1조 2,700억 규모가 묶여 있는 상황입니다.",
-          "조달경제신문은 12월 28일 ‘3일 특례’ 부활이 시급하다고 보도했습니다."
+          "기업 경기 전망 지표가 두 달 연속으로 하락했습니다.",
+          "기업들이 꼽은 가장 큰 불안 요인 1순위는 내수 부진에 대한 걱정이었습니다.",
+          "전반적인 내수 경기 위축 우려가 기업 심리에 직접 반영되었습니다."
         ],
-        "source": "조달경제신문",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBCUEdSUEd1VUFUVUJ0MS1YTTBkM3BTc1NzUm95V3hOb3lhaHlwN09ZQ3VnTEZoaDB4WEpPbUxpT2NYRHU2T2JCZGhoYWpkNF9jeUxjZUpNNldTMWw2TkhkbDNYU2NJUlkwSWtuVnNB?oc=5"
+        "source": "아시아투데이",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBxMkxTZjNEaVJpZ2NuamxJM3dCQlhfampfam5rdm51TWhVYk1yMUpnOVJZVVFEdXcwdnJ1VVMtSmhTaUdHMFh3NkFXOXY5eVJ6NjlFM1A5eE80OEQzcUFVdnZyOURyZVZ2SzVqdHFR?oc=5"
       },
       {
-        "title": "뉴욕｜월가엔 산타 왔는데…반도체만 일주일 새 4.4% 하락",
-        "summary": "뉴욕 월가 전반에는 산타가 온 흐름이 나타났으나, 반도체 부문만 일주일 새 4.4% 하락했습니다.",
+        "title": "수소경제의 혈관을 만든다…독일, 122㎞ 수소 전용 파이프라인 건설 착수",
+        "summary": "독일이 수소경제 인프라 조성을 위해 122㎞ 길이의 수소 전용 파이프라인 건설을 시작했습니다.",
         "points": [
-          "뉴욕 월가에는 산타가 온 듯한 흐름이 나타났습니다.",
-          "반면 반도체만 일주일 새 4.4% 하락하는 모습을 보였습니다.",
-          "OBC 뉴스는 12월 28일 뉴욕 발 소식으로 월가와 반도체 하락 흐름을 전했습니다."
+          "독일이 수소경제 인프라를 위한 수소 전용 파이프라인 건설에 공식 착수했습니다.",
+          "새롭게 구축되는 수소 파이프라인의 총 연장은 122㎞에 달합니다.",
+          "수소경제를 뒷받침하는 핵심 운송 혈관망 구축 사업으로 평가받고 있습니다."
         ],
-        "source": "OBC 뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDXzVQVS1HSEhWSGVITXlDaGt2Y0tvWXdqYmJHcGEycHBzakdtYVNKb0oxUEM3SjJPMW5CM3hFTFpEWGVLbl9POUc1QXZLcFlXY3JKV0xIRjdqcGxoamRPeGpYSk9iMVlacWc?oc=5"
-      },
-      {
-        "title": "[경제발언대] ‘한국의 中企 지원정책’ 지적한 美 301조 보고서 대응법",
-        "summary": "미국의 301조 보고서가 한국의 중소기업 지원정책을 지적한 가운데, 이에 대한 대응법을 다룬 글이 실렸습니다.",
-        "points": [
-          "미국의 301조 보고서가 한국의 중소기업 지원정책을 지적했습니다.",
-          "한국의 중소기업 지원정책을 지적한 보고서에 대한 대응법이 논의됐습니다.",
-          "중소기업뉴스는 12월 28일 경제발언대 코너를 통해 관련 대응법을 전했습니다."
-        ],
-        "source": "중소기업뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9WSnh1M3ZWWkpFVW5WcmhVWEtJMTZjUzcwQ1B0aDFWT3p5d2EtMF9VX29hY2FDUUpjNjZZNkdRNGJvbFBCQVlDR2RFckZvZm1xV1FwZExnWnFrUkhBTkxRYnY4S2dOSVU2VDFqQWRn?oc=5"
-      },
-      {
-        "title": "당진 송산지구, 충남경제자유구역 확정…수소융복합 산업 핵심 거점 조성",
-        "summary": "당진 송산지구가 충남경제자유구역으로 확정되면서 수소융복합 산업의 핵심 거점으로 조성될 예정입니다.",
-        "points": [
-          "당진 송산지구가 충남경제자유구역으로 확정됐습니다.",
-          "당진 송산지구는 수소융복합 산업의 핵심 거점으로 조성됩니다.",
-          "코리아플러스는 12월 28일 당진 송산지구의 경제자유구역 확정 소식을 보도했습니다."
-        ],
-        "source": "코리아플러스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5lSzM5bFE2NDhNbEQ2TndCN3NJMUU1aVhmMl9nbGtzYzV5Mlg0WDUyQnRBRUxsZ1p0b1IxVTYyUVpXejdnZF8zaVlyY0NfTm9qckRXcm5zWUh6NEpad2JaeWNhZlA0Zw?oc=5"
+        "source": "https://www.climatepol.com/",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBhVG90cG81X0dsRk84RGk4aEs0RktWVDFXbUg4cWJlYnpjY1VoMDFrS3djUVk3Nll1dzZhNnJKVGJXaEg1MG1Ia1VaSUpUeTgyd05heF9KaUNwSjVRTHlEYlFQeUtvYTkxUk9BQQ?oc=5"
       }
     ],
-    "overview": "미·이란 전쟁과 증시 급락 속에 민생·소비심리가 위축됐으며, AI 전환과 지역경제 과제가 부각됐습니다."
+    "overview": "대외적 지정학 리스크와 무역 이슈 속에서 지자체 중심의 경기 부양과 소상공인 지원 정책이 활발히 전개되고 있습니다."
   },
   "politics": {
     "keywords": [
-      "#대통령지지율",
-      "#장동혁체제",
-      "#필리버스터",
-      "#대학생집회",
-      "#세르비아대선"
+      "#탄핵규탄",
+      "#정치성향",
+      "#공공기관이전",
+      "#백봉신사상"
     ],
     "summary": [
       {
-        "title": "대통령 국정·지지율",
-        "text": "연합뉴스가 보도한 리얼미터 조사에서 대통령 지지율이 반등했고, 필리버스터 철회 요청과 핵잠 발언 등이 전해졌습니다.",
-        "subtitle": "기사 5건 · OBC 뉴스 외",
-        "url": "https://www.yna.co.kr/view/AKR20261228019500001"
+        "title": "정당 내홍과 계파 갈등",
+        "text": "주호영 의원의 비대위 요구와 민주당 내 징계 기각 및 계파 갈등이 나타났습니다.",
+        "subtitle": "기사 3건 · 더팩트 외",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BaWdrU2dOYUs3eEJoZEdjdlJxYTlUMDFoY2ZZR2tvcTVPOXluOTRfTXZfYkVORHhTRkhmSThCS3ZOV3YyLXU1NkxWck16VnMtdzNNRXFiMUxWSFR4cWtfdl83bGs?oc=5"
       },
       {
-        "title": "여야 갈등 및 당내 상황",
-        "text": "한국일보와 경상일보는 장동혁 대표 체제의 국민의힘 내홍을, 더팩트는 민주당의 변화를 짚었습니다.",
-        "subtitle": "기사 7건 · 경북매일 외",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBIZHBYMWhUanJVWEZfeXNvT3p6R0pxTWd3Z2FaZm9UcVpaR1oxLVNyYlNuVTRQOG8ybW1HQTVDVWRfYmlVeWstenhtX2RHQmUwMDlldVM0LVFIWlhEbFdIZ1pPcFExaVdRNTlUaTAzRQ?oc=5"
+        "title": "탄핵 반발과 시국 움직임",
+        "text": "10대와 대학가를 중심으로 탄핵 반발 및 규탄 움직임이 보도되었습니다.",
+        "subtitle": "기사 3건 · KBS 뉴스 외",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tOWM4SzVzMWxoX01ZTzBsTjZfdGJjREZNZ3U0c244dFdKeW1MQ3FwMF9vZDFqa0Faa3NaTHVtQTJ6VHJ1S3I5U0pVQXQ5Slh0RW1ac3pqbkM1RkxDQ29PS9IBeEFVX3lxTE45cUw4YVAxUm92amRlU2k1eGFRcFJvRGZsSWRqaG1OWXZKTjY0blpkYk5pS0kzVzZza0hYbEFVX3ZxenlQWDJfdERqUGN5TlRSWjAxRzJ0cm9OSURfWTJBanpycWhlbFpHUFd4dkJmelJOMl9yRVk3TQ?oc=5"
       },
       {
-        "title": "대학생 집회·탄핵 공방",
-        "text": "경향신문은 국회와 대립하는 대학생들을 조명했고, 에너지경제신문과 대전뉴스는 탄핵 관련 여야 반응을 전했습니다.",
-        "subtitle": "기사 4건 · SNS 타임즈 외",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE81MEItMEFKbk53WGFIbVVoX1Atb1VLV3BveU9lcUV2SGx2U1RKZWlla3ZxbHdyZmZKOFR2WnBEX010QVNhUksweUs2VjI3N3MzaVgzYWNTTDZtQdIBX0FVX3lxTE1SRFdTTlRGV1JFbmp3VTBuRlRSVFF4SGg2MXd1ZHFoN2RqMTZwRWJCU0NCMHdubnF2cDBiVy1PWEREbEVvS3gwQkt0OEF0ZjhQYUp1emk0VDBUMmdtak5F?oc=5"
+        "title": "대통령 발언과 공공 이전",
+        "text": "이 대통령은 공공기관 이전과 공직자의 국가시책 협조 책임을 강조했습니다.",
+        "subtitle": "기사 2건 · 매일노동뉴스 외",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TZFZRY1VSd3JpckhkdlBab0lBWFNqRU5mOTVrV09kV0xTZTRuZGVqV2ZweUVfVFp1b2JKNWFYQTBadVpZb3JjSXQ5ZVdJRVRZZFNGMDY3RnY5WTYySDg2OVoxWHBhSEg3cWJReDRn0gFzQVVfeXFMUG1QSUJvVm13V2tYdVNVd0RvNk9tVXpEZDdvdXJTQkNLdG5CVnpIMUY1N05DQUJ2Q3l5UVM2bE13eTV1clBKNlZ5SkNPZ28ta2hnaExOYjFqYXU2MEVPaXFJcWVWSkZQRXQtMXdqNEdGUnd4VQ?oc=5"
       },
       {
-        "title": "세르비아 대선·북한 동향",
-        "text": "이데일리와 MBC 뉴스는 세르비아 대선 결과를, SPN 서울평양뉴스는 북한 김정은의 헌법절 일정을 보도했습니다.",
-        "subtitle": "기사 4건 · MBC 뉴스 외",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRjBHVXNsVms2RXZoRkc1TXBqcEcxOUdxSHV1Ukk4djVBbVU1dGM3a0VOZmdGOFF0N3JVSkx4ZWU4UGhoczU4djRNWWNQV2NMQXZ2OTlDbU1rSk9SRV9Sd1pyTXJEUDdIbXdobDdPQW5qa3VCSW5kRXJha2pkV3NSYUF0eV94MTQtN2RabU9aeklmWkhRTlRNSkU4emVnZw?oc=5"
+        "title": "정치 성향 변화 조사",
+        "text": "한국갤럽 조사 결과 국민 정치성향에서 보수와 진보의 격차가 나타났습니다.",
+        "subtitle": "기사 1건 · 매일신문",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5WaEFUWnB5RktSbjluaGUyTHVQS19GVHBLZlQzY0tWSkZuWm9aWkQ2UGFOa3MtT0U3dkFPMU5BQm1xYlFQaGZpdWJlQWx6dkMwc1F1dHpHSmdhZ2VCSHVsUmlR?oc=5"
       },
       {
-        "title": "지역 정치 및 선거 결산",
-        "text": "강원일보와 강원도민일보는 강릉 보선과 한은 이전 공방을, 지역 언론들은 지방 정치 결산을 다뤘습니다.",
-        "subtitle": "기사 5건 · LG헬로비전 외",
-        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zaXhlMy1QTW5fMTd0SnFIZ1FkYjdtcHhmeG1mbDkyc204VEpUQjE1ZDc3aG54eUdQZE1zQ0ljMm84WEtMZVhEWFRVZVVlM3RsUWJVU0dfdFNIZUU?oc=5"
+        "title": "쿠바 공습 교민 안전",
+        "text": "외교부는 미국의 쿠바 공습 이후 현지 교민 20여 명의 안전을 확인했습니다.",
+        "subtitle": "기사 1건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229015900504"
       }
     ],
     "news": [
       {
-        "title": "李대통령 지지율 31.6%…與 31.7%·국힘 45.7% 오차밖[리얼미터]",
-        "summary": "연합뉴스가 보도한 리얼미터 여론조사에서 이재명 대통령의 국정 지지율이 5주 만에 반등해 31.6%를 기록했습니다. 정당 지지도는 여당 31.7%, 국민의힘 45.7%로 오차범위 밖 격차를 보였습니다.",
+        "title": "[美 쿠바 공격] 외교부 \"쿠바 현지 교민 20여명 모두 안전 확인\"",
+        "summary": "연합뉴스에 따르면 외교부는 미국의 쿠바 공습 이후 현지 교민 20여 명의 안전을 모두 확인했다고 밝혔습니다.",
         "points": [
-          "연합뉴스에 따르면 이재명 대통령의 국정 지지율이 5주 만에 반등해 31.6%로 집계됐습니다.",
-          "리얼미터 여론조사에서 여당 지지율은 31.7%, 국민의힘 지지율은 45.7%로 오차범위 밖을 기록했습니다.",
-          "해당 여론조사 결과는 28일 발표됐습니다."
+          "미국이 쿠바를 공습했습니다.",
+          "외교부는 현지 교민 20여 명의 안전을 전원 확인했습니다.",
+          "해당 내용은 12월 29일 외교부 발표를 인용해 보도되었습니다."
         ],
         "source": "연합뉴스",
-        "date": "2026-12-28",
-        "url": "https://www.yna.co.kr/view/AKR20261228019500001"
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229015900504"
       },
       {
-        "title": "이 대통령, “국힘에 필리버스터 철회 간곡히 요청”",
-        "summary": "미디어오늘은 이재명 대통령이 국민의힘을 향해 필리버스터 철회를 간곡히 요청했다고 보도했습니다.",
+        "title": "국민 정치성향 1년새 진보 27→23%·보수 28→31%…격차 1→8%p, 정권교체 10년의 민심 [한국갤럽]",
+        "summary": "매일신문은 한국갤럽 조사를 인용해 국민 정치성향 중 진보와 보수 비율의 변화를 보도했습니다.",
         "points": [
-          "미디어오늘 보도에 따르면 이재명 대통령은 국민의힘에 필리버스터 철회를 요청했습니다.",
-          "이 대통령은 철회를 간곡히 요청한다는 뜻을 밝혔습니다.",
-          "해당 기사는 12월 28일 미디어오늘을 통해 전해졌습니다."
+          "진보 성향 응답은 1년 새 27%에서 23%로 변했습니다.",
+          "보수 성향 응답은 28%에서 31%로 나타났습니다.",
+          "양측의 격차는 1%포인트에서 8%포인트로 벌어졌습니다."
         ],
-        "source": "미디어오늘",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4yUXpnNy1DOElBMXdNWnlVU1lVMEc2UEk4Wi00QjkwOUpzRG5VNmRQZUVoUzlvNEl6cUJnM3ZmWXZwX0hHRHFFNG1TM05RMGhVTGd2b3l3ZDZNQUxRY1NSM1BVa29KZURMTWJCUmdxTmM?oc=5"
+        "source": "매일신문",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5WaEFUWnB5RktSbjluaGUyTHVQS19GVHBLZlQzY0tWSkZuWm9aWkQ2UGFOa3MtT0U3dkFPMU5BQm1xYlFQaGZpdWJlQWx6dkMwc1F1dHpHSmdhZ2VCSHVsUmlR?oc=5"
       },
       {
-        "title": "\"황교안 단식 땐 뭉쳤는데\"... 장동혁 도보투쟁에도 갈라진 국힘",
-        "summary": "한국일보는 장동혁 대표의 도보투쟁에도 불구하고 국민의힘 내부가 갈라진 상황을 보도했습니다.",
+        "title": "주호영 \"장동혁, 당 대표직 내려놓고 비대위 길 열자\"",
+        "summary": "매일일보에 따르면 주호영 의원은 장동혁 대표의 사퇴와 비상대책위원회 구성을 요구했습니다.",
         "points": [
-          "한국일보는 장동혁 대표의 도보투쟁에도 국민의힘이 갈라졌다고 보도했습니다.",
-          "기사는 과거 황교안 단식 당시에는 뭉쳤던 사례를 제목에서 함께 거론했습니다.",
-          "한국일보는 이러한 당내 상황을 12월 28일 기사로 전했습니다."
+          "주호영 의원이 입장을 표명했습니다.",
+          "장동혁 당 대표에게 대표직을 내려놓을 것을 요구했습니다.",
+          "비상대책위원회의 길을 열자고 주장했습니다."
+        ],
+        "source": "매일일보",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9BaWdrU2dOYUs3eEJoZEdjdlJxYTlUMDFoY2ZZR2tvcTVPOXluOTRfTXZfYkVORHhTRkhmSThCS3ZOV3YyLXU1NkxWck16VnMtdzNNRXFiMUxWSFR4cWtfdl83bGs?oc=5"
+      },
+      {
+        "title": "서울 도심 사무실 4만7000평 빈다? 이 대통령 \"비라고 공공기관 이전하는 것\"",
+        "summary": "한국일보는 도심 사무실 공실 지적에 대한 이 대통령의 발언을 전했습니다.",
+        "points": [
+          "서울 도심 사무실 4만7000평이 빈다는 문제가 제기되었습니다.",
+          "이 대통령은 비라고 공공기관을 이전하는 것이라고 언급했습니다.",
+          "공공기관 이전에 대한 대통령의 입장이 보도되었습니다."
         ],
         "source": "한국일보",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBKVndvTEtIN1ZJRkFkTWVFSWZYT2daa0ZpcEQyNTdORUNLMW90aE1FaUdBa01TRmhiQnZ6TUtTXzN2ZGRQZ3RkYm1oTU43R3pzQjZ6WE94UWs4bE16Wm9QSjdVMXo5cTdQcWZ2SUhn0gFzQVVfeXFMTkNENnZsMU5jVGVpNzNjbFRrODB2V2lOU0xLaFFWUFZGakctSThsUmRVcFJGbGl4bi1DZmw1Ny15ZEM4d2lWMDBxVDlGdTgzZVgyY2d6N1hIU3NESGY2Skh3d3c2Nk5jUFdhWjJPUGdkLTVjNA?oc=5"
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9TZFZRY1VSd3JpckhkdlBab0lBWFNqRU5mOTVrV09kV0xTZTRuZGVqV2ZweUVfVFp1b2JKNWFYQTBadVpZb3JjSXQ5ZVdJRVRZZFNGMDY3RnY5WTYySDg2OVoxWHBhSEg3cWJReDRn0gFzQVVfeXFMUG1QSUJvVm13V2tYdVNVd0RvNk9tVXpEZDdvdXJTQkNLdG5CVnpIMUY1N05DQUJ2Q3l5UVM2bE13eTV1clBKNlZ5SkNPZ28ta2hnaExOYjFqYXU2MEVPaXFJcWVWSkZQRXQtMXdqNEdGUnd4VQ?oc=5"
       },
       {
-        "title": "검찰청 없애고 첫 검찰총장 뽑는다…이재명의 선택은",
-        "summary": "OBC 뉴스는 검찰청을 없애고 첫 검찰총장을 선출하는 과정에서 이재명 대통령의 선택을 다뤘습니다.",
+        "title": "조정식 국회의장, 백봉신사상 '신사의원' 선정…\"정치의 품격 높여야\"",
+        "summary": "더밸류뉴스에 따르면 조정식 국회의장이 백봉신사상 '신사의원'으로 선정되었습니다.",
         "points": [
-          "OBC 뉴스는 검찰청을 없애고 첫 검찰총장을 뽑는 상황을 보도했습니다.",
-          "기사는 이 사안과 관련해 이재명 대통령의 선택에 주목했습니다.",
-          "해당 기사는 12월 28일 OBC 뉴스에 게재됐습니다."
+          "조정식 국회의장이 백봉신사상 신사의원에 선정되었습니다.",
+          "정치의 품격을 높여야 한다는 메시지를 전했습니다.",
+          "모범적인 의정 활동과 관련해 상을 받았습니다."
         ],
-        "source": "OBC 뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9XZTAzZ0hpa2ZDeWNaUjFVc0Nsb01xWlk5MGMtY0d3TkZLaFh6anBtQWdoc3RqRDhkcE1oa0M4TkFpZ2FoaDNraVVwZ1B3MEUyd0k3YlZSbG1ZX3RFU3YwLUhGdmVTX2pmeGc?oc=5"
+        "source": "더밸류뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9hcWx0WEVYbHRqY1U1bUpseVh6NFBTOTBfMnA1SmhQaktjMWRhYUE3SmEwOWpmU0Q4dllROVBkTV8xbXNJNmtwRnJld1NZU2swQldUcA?oc=5"
       },
       {
-        "title": "[정치단신] 이 대통령 \"2030년부터 핵연료 필요…서둘러 핵잠 건조\"",
-        "summary": "연합뉴스TV는 이재명 대통령이 2030년부터 핵연료가 필요하다며 핵잠 건조를 서두르자고 밝혔다고 전했습니다.",
+        "title": "김민석 징계 기각에 친청계 반발…계파 갈등 새해로 이어지나",
+        "summary": "스트레이트뉴스는 김민석 의원에 대한 징계 기각 이후 친청계의 반발과 당내 계파 갈등을 전했습니다.",
         "points": [
-          "연합뉴스TV에 따르면 이재명 대통령은 2030년부터 핵연료가 필요하다고 말했습니다.",
-          "이 대통령은 서둘러 핵잠을 건조해야 한다는 입장을 밝혔습니다.",
-          "해당 발언은 12월 27일 연합뉴스TV 정치단신으로 보도됐습니다."
+          "김민석 의원에 대한 징계가 기각되었습니다.",
+          "당내 친청계의 반발이 이어졌습니다.",
+          "계파 갈등이 새해까지 이어질 수 있다는 관측이 제기되었습니다."
         ],
-        "source": "연합뉴스TV",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBDZmExZGFRNFA0X1NveTV2Y2VMcmRfT3pDd1FydnRDazZ2ZHFOaG91UGpJWFcxeVY2NmJnWnNWZWR2NGtpMTByLXpSUDBPSTRCQlE3NEJTaG1ueWFMemdyWFhVaVlDZ28?oc=5"
+        "source": "스트레이트뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1vd0diZ3FVS21BQkxfamZJdmlwbHcxTHBFNWhDUTFwWVlXUHE5Q0I0V09EeHo4RkUyeTVua1d0WnF6dkVVWjBlNEUyU0hHWUp0d3NxSUktazlnZnE4WWdBdW5GOVBPR0lDM3BqZ1psTHg3OEnSAXdBVV95cUxPdUJTRHJxTzBhNnlwX1pVRVR2WEliMkQ3blc3bHA4RUZpdFdOMzlWa3Jya0NPRlVjMlkyaXRVRkg0QWxTM1FfSmN3NmlHaFlPVXNLVWo1M3RtOHhaYWhMMjBzemh1cjZXdDhwWmh6YVl3UkZKSFZCbw?oc=5"
       },
       {
-        "title": "내란 때와 달리 국회와 대립하는 광장의 대학생들…투쟁 동력 어디로?",
-        "summary": "경향신문은 내란 때와 달리 국회와 대립하는 광장의 대학생들과 투쟁 동력의 향방을 조명했습니다.",
+        "title": "경북대 학생총회 5,746명 '전국 최대'...어둠 밝힌 청년들 \"권력, 역사 두려워해야\"",
+        "summary": "평화뉴스는 경북대 학생총회에 5,746명이 참석해 시국에 대한 목소리를 냈다고 보도했습니다.",
         "points": [
-          "경향신문은 광장의 대학생들이 국회와 대립하고 있는 상황을 보도했습니다.",
-          "기사는 이러한 양상이 내란 때와는 다르다고 짚었습니다.",
-          "아울러 대학생들의 투쟁 동력이 어디로 향할지 물음을 제기했습니다."
+          "경북대 학생총회에 전국 최대 규모인 5,746명이 모였습니다.",
+          "참석한 청년들은 권력이 역사를 두려워해야 한다고 주장했습니다.",
+          "대학가에서 정치 및 시국 관련 입장이 표출되었습니다."
         ],
-        "source": "경향신문",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE81MEItMEFKbk53WGFIbVVoX1Atb1VLV3BveU9lcUV2SGx2U1RKZWlla3ZxbHdyZmZKOFR2WnBEX010QVNhUksweUs2VjI3N3MzaVgzYWNTTDZtQdIBX0FVX3lxTE1SRFdTTlRGV1JFbmp3VTBuRlRSVFF4SGg2MXd1ZHFoN2RqMTZwRWJCU0NCMHdubnF2cDBiVy1PWEREbEVvS3gwQkt0OEF0ZjhQYUp1emk0VDBUMmdtak5F?oc=5"
-      },
-      {
-        "title": "세르비아 사이치치, 대선서 83% 득표…부치치 시대 막 내리나",
-        "summary": "이데일리는 세르비아 대선에서 사이치치가 83%를 득표하며 부치치 시대가 막을 내릴지 주목했습니다.",
-        "points": [
-          "이데일리에 따르면 세르비아 대선에서 사이치치가 83%를 득표했습니다.",
-          "기사는 이번 결과로 부치치 시대가 막을 내릴지 여부에 주목했습니다.",
-          "이 소식은 12월 28일 이데일리를 통해 보도됐습니다."
-        ],
-        "source": "이데일리",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNWjc0bWM4b1JJTzVra0hVR053cUtiZV9pb1JYUTE3R09zVWpsN2cxU0pQc0Fsc1VLS1ZwY1hlZTlwekVYYnhlc25YZ3g1am9HbGFBZTJUM19vQ2U0Umc3NFc0VnRTM3gwazBxcmJvdFk4aUwtSHpDWjlIclJXVVVyNQ?oc=5"
-      },
-      {
-        "title": "김정은, 北 헌법절 맞아 공로자 접견...국기게양식·선서모임도 가져(종합)",
-        "summary": "SPN 서울평양뉴스는 북한 김정은이 헌법절을 맞아 공로자를 접견하고 국기게양식 및 선서모임을 가졌다고 보도했습니다.",
-        "points": [
-          "SPN 서울평양뉴스에 따르면 김정은은 북한 헌법절을 맞아 공로자를 접견했습니다.",
-          "김정은은 국기게양식과 선서모임도 함께 가졌습니다.",
-          "해당 소식은 12월 28일 SPN 서울평양뉴스 종합 기사로 전해졌습니다."
-        ],
-        "source": "SPN 서울평양뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB5eUlIWkFvempmN2dPLTJZQ3NOTy1MMEdUVk9Zc2ppUEgxOUJyTTctUWo2c0xEc2NhR1d0dVF5QWRnb0pTTzUycEhGYTAtYmI2Ui05UG9HOXIxU21qaXZEdWJXR1VQZEVURDE4?oc=5"
+        "source": "평화뉴스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5oUG4td0JjaDU2d0FtczVVaXRRQ09iOWtHektSUkNUQTd6bk1YRkhFYmJrbXpUdVFDSjVNUzAtQXVrc09BN3pzQ082TlRGdWJFMFZDVGtZdUI2VEM1SmpBX1dIYk4?oc=5"
       }
     ],
-    "overview": "각 언론사는 대통령 지지율 반등, 국민의힘 내홍, 대학생 집회 및 세르비아 대선 소식을 보도했습니다."
+    "overview": "여야 정당 내홍과 탄핵 국면 속에서 정책 및 외교 이슈가 이어졌습니다."
   },
   "society": {
     "keywords": [
-      "#화재안전",
-      "#고령사회",
-      "#사회연대경제",
-      "#사회안전망",
-      "#연말나눔"
+      "#사법수사",
+      "#GMO완전표시제",
+      "#영재학교",
+      "#남동산단",
+      "#해맞이행사"
     ],
     "summary": [
       {
-        "title": "화재 및 사회 안전망",
-        "text": "의정부 상가와 용인 아파트에서 화재가 발생했고, 사회 안전망 허점 지적도 나왔다.",
-        "subtitle": "기사 3건 · OBC 뉴스 외",
-        "url": "https://www.yna.co.kr/view/AKR20261228022900060"
+        "title": "주요 사법 수사",
+        "text": "조석래 명예회장 담당의 혐의가 살인으로 변경되고, 장윤정 모친은 사기 혐의 실형에 상고했습니다.",
+        "subtitle": "기사 2건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229019300004"
       },
       {
-        "title": "고령사회·금융 이슈",
-        "text": "생보사 생존 급여금 부담 급증과 사회초년생 대상 종신보험 판매, 폐교 문제가 다뤄졌다.",
-        "subtitle": "기사 3건 · Chosunbiz 외",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTjdpMTNPRFl0U0hfODZ2dTNUMXhuVmFQUHlYdWxoS25ub3loVWE5emluN2F0N0JHR1hQeGpUUWhQMGVDSmxxb015RG1JM256QlpCTmF1UnNRMW5rZ2NldnRsLU1HbWdsZ2JYYmdBelBHYVZjYmxQbjZrSHBOdmp5atIBlAFBVV95cUxPNU5Oel9QRGpIY2M2YlJuY0dKWTJJRU5VeC1YY2VvYjNRVWlVeEsxeVhmYlNWTkF2Vzc2UjR1RWd6WmlBRlBQTkJVVmFjcnV0NEROQXQ0Ym9xTFViRXpjNm9jeXg5TGhXSFZ3YlVHc2JrSExxbFI3ZFh2ZGhOWGFCMGlJV1I0N3BOQ2hWY0N5dDNRYU5w?oc=5"
+        "title": "GMO 표시제 확대",
+        "text": "31일부터 유전자변형 원료를 쓴 간장, 식용유 등에 GMO 완전표시제가 본격 시행됩니다.",
+        "subtitle": "기사 1건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229023300017"
       },
       {
-        "title": "탄핵 반대 등 사회 현안",
-        "text": "조희대 대법원장 탄핵 반대 확산과 교수사회 동향, 울릉군 공직사회 점검 등이 보도됐다.",
-        "subtitle": "기사 4건 · OhmyNews 외",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVQld6NEJwRjluVHUtcnBHb2J1a3dWcVFXX0NmRm04bWM3ZU9QY1UyaXd6RlF4U0VpTWVqSFJaS0FXT1hKMEZzNGYyYlhLRWk0QUVGZk9SdlJXeEFPMG5MT2ltWkYyd0xDZjZYblZpY0twd2pQ0gF0QVVfeXFMUFVCV3o0QnBGOW5UdS1ycEdvYnVrd1ZxUVdfQ2ZGbThtYzdlT1BjVTJpd3pGUXhTRWlNZWpIUlpLQVdPWEowRnM0ZjJiWEtFaTRBRUZmT1J2Uld4QU8wbkxPaW1aRjJ3TENmNlhuVmljS3B3alA?oc=5"
+        "title": "과학영재학교 전환",
+        "text": "경산과학고가 과기정통부 공모에 선정되어 2029년 개교를 목표로 DGIST 부설 영재학교로 전환됩니다.",
+        "subtitle": "기사 1건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229024800053"
       },
       {
-        "title": "복지·예산·미래 전망",
-        "text": "사회연대경제 예산 복원과 복지종사자 처우 개선, 2027년 AI·사회문화 전망이 나왔다.",
-        "subtitle": "기사 8건 · 뉴스핌 외",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJdVdUNnZQb0FWQUp0OHl2cWVicGZsRF9sQm9WaVBnTElKRW5LTXA5NzJubkxlQ2NkSWNDbkRWYXhFaklGYjZQdUFLSE1nZF9TWUVLNzZuVF9CNlJwQ2Y3dTRhOFRXb1VCaHIw?oc=5"
+        "title": "산업단지 정비 완료",
+        "text": "인천시가 남동국가산단의 노후 기반시설 정비와 문화·여가 인프라 확충 등 근로환경 개선을 마쳤습니다.",
+        "subtitle": "기사 1건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229018600065"
       },
       {
-        "title": "지역사회 나눔과 상생",
-        "text": "창원시 생필품 기부를 비롯해 지역사회 복지관·보육원 나눔과 주민 공간 조성이 이어졌다.",
-        "subtitle": "기사 9건 · BBS불교방송 외",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9YY1c1UzExcXBUSDVBcW1fZmxjZlRDcjN6OG04NEJUMGh2MndvWWVvXzNpcEQ4aU1Qd0ZJWjJmMVY4blVodzlROWlLS2pMU0U?oc=5"
+        "title": "새해 해맞이 행사",
+        "text": "안동 하회마을에서 1월 1일 떡국 나눔과 탈춤 공연이 포함된 정미년 새해 해맞이 행사가 열립니다.",
+        "subtitle": "기사 1건 · 연합뉴스",
+        "url": "https://www.yna.co.kr/view/AKR20261229023200053"
       }
     ],
     "news": [
       {
-        "title": "의정부 상가건물 불…대응 1단계 진화 중",
-        "summary": "28일 오전 경기 의정부시 장암동의 한 상가 건물에서 불이 나 대응 1단계로 진화 작업이 진행 중이다.",
+        "title": "경찰, 檢자문의 감정결과 '조석래의혹' 담당의 과실치사→살인 변경",
+        "summary": "경찰이 검찰 자문의 감정 결과를 토대로 고 조석래 효성그룹 명예회장의 담당 의사 혐의를 살인으로 변경했습니다.",
         "points": [
-          "28일 오전 7시 56분께 경기 의정부시 장암동의 한 상가 건물에서 불이 났다.",
-          "현재 대응 1단계 상태로 진화 작업이 진행 중이다.",
-          "이번 화재 소식은 연합뉴스 심민규 기자가 보도했다."
+          "경찰이 고 조석래 효성그룹 명예회장의 담당 의사에게 적용된 혐의를 변경했습니다.",
+          "기존 업무상 과실치사 혐의에서 살인 혐의로 죄명을 바꿨습니다.",
+          "이번 조치는 검찰 자문의 감정 결과를 바탕으로 이뤄졌습니다."
         ],
         "source": "연합뉴스",
-        "date": "2026-12-28",
-        "url": "https://www.yna.co.kr/view/AKR20261228022900060"
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229019300004"
       },
       {
-        "title": "용인 아파트 불…80대 중태·소방관 부상",
-        "summary": "용인의 한 아파트에서 화재가 발생해 80대가 중태에 빠지고 소방관이 부상을 입었다.",
+        "title": "간장·식용유도 GMO 표시…31일부터 '완전표시제' 시행",
+        "summary": "오는 31일부터 유전자변형 원료가 쓰인 간장과 식용유 등에 GMO 표시를 의무화하는 완전표시제가 시행됩니다.",
         "points": [
-          "용인의 한 아파트에서 화재가 발생했다.",
-          "이 불로 80대가 중태에 빠졌다.",
-          "소방관도 부상을 입은 것으로 OBC 뉴스가 전했다."
+          "오는 31일부터 GMO 완전표시제가 본격적으로 시행됩니다.",
+          "유전자변형 원료를 사용한 간장, 당류, 식용유지류가 적용 대상입니다.",
+          "최종 제품에 유전자변형 DNA나 단백질 잔류 여부와 관계없이 표시해야 합니다."
         ],
-        "source": "OBC 뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1lZ25WSEt2MVlTM0RCb3VONk9JN2dYRy0yNmM3LVdQMXJTdngwV0V6LUU1a1huME8tV3FEVDhrR25NM3duaVkxY0hTcEg4a2FjNGprS3huc1dtMzZmSC15dFRrSzhGZ3NzWmc?oc=5"
+        "source": "연합뉴스",
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229023300017"
       },
       {
-        "title": "“적금보다 고수익” 속여 사회초년생에 종신보험 판매",
-        "summary": "적금보다 고수익이라고 속여 사회초년생에게 종신보험을 판매한 사례가 동아일보를 통해 보도됐다.",
-        "points": [
-          "적금보다 고수익이라고 속여 보험을 판매한 일이 드러났다.",
-          "판매 대상은 사회초년생이었던 것으로 나타났다.",
-          "판매된 상품은 종신보험이라고 동아일보가 보도했다."
-        ],
-        "source": "동아일보",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1rS0kwR25hMDFFc19zcUZkY1g5c3hfX3FXVTJxTmducTlDNGl0a1NJQWl5Snd1ZXFmT2NzNmJMN25oZFF6UUtkenBrN19acWYzM0w3RGV0NnI4TWttRGN1d05veldSZm5Qd0lobXAwckdfSTJtSWfSAWZBVV95cUxNQTAxZUY3OXJPb25GT2dSaEZ0c3ZrMlg0dXpfa0RLVTJrU1REa0Y4TzdEc0JsU3lISDVDaDJLd3lxb2NiNTJFRnhydzFRcEdnYkVvU2lVNW56T2wzQlhPQW1TazJwWVE?oc=5"
+        "title": "'딸 언급해 사기' 장윤정 모친, 징역 10개월 불복해 상고",
+        "summary": "(서울=연합뉴스) 김유향 기자 = 유명 가수인 딸을 언급하며 지인에게 3천여만원을 가로챈 혐의로 재판에 넘겨진 장윤정씨의 모친이 2심 판결에 불",
+        "source": "연합뉴스",
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229026000004"
       },
       {
-        "title": "신계약 줄어드는 생보사, 고령사회 ‘생존 급여금’ 부담은 급증",
-        "summary": "신계약이 감소하는 가운데 고령사회로 인해 생보사들의 생존 급여금 부담이 급증하고 있다.",
-        "points": [
-          "생보사들의 신계약이 줄어드는 추세를 보이고 있다.",
-          "고령사회로 인해 생존 급여금 부담은 급증하고 있다.",
-          "Chosunbiz가 생보사의 신계약 감소와 급여금 부담 증가를 전했다."
-        ],
-        "source": "Chosunbiz",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTjdpMTNPRFl0U0hfODZ2dTNUMXhuVmFQUHlYdWxoS25ub3loVWE5emluN2F0N0JHR1hQeGpUUWhQMGVDSmxxb015RG1JM256QlpCTmF1UnNRMW5rZ2NldnRsLU1HbWdsZ2JYYmdBelBHYVZjYmxQbjZrSHBOdmp5atIBlAFBVV95cUxPNU5Oel9QRGpIY2M2YlJuY0dKWTJJRU5VeC1YY2VvYjNRVWlVeEsxeVhmYlNWTkF2Vzc2UjR1RWd6WmlBRlBQTkJVVmFjcnV0NEROQXQ0Ym9xTFViRXpjNm9jeXg5TGhXSFZ3YlVHc2JrSExxbFI3ZFh2ZGhOWGFCMGlJV1I0N3BOQ2hWY0N5dDNRYU5w?oc=5"
+        "title": "인천 남동산단 기반시설 정비 완료…문화·여가 인프라 확충",
+        "summary": "(인천=연합뉴스) 신민재 기자 = 인천시는 2022년부터 본격적으로 추진해온 남동국가산업단지 노후 기반시설 정비와 근로환경 개선을 이달 마무리했",
+        "source": "연합뉴스",
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229018600065"
       },
       {
-        "title": "조희대 대법원장 탄핵 반대, 대학가 넘어 '중·고등학교' 학생까지",
-        "summary": "조희대 대법원장 탄핵 반대 움직임이 대학가를 넘어 중·고등학교 학생들에게까지 확산하고 있다.",
-        "points": [
-          "조희대 대법원장 탄핵에 반대하는 움직임이 나타나고 있다.",
-          "이 같은 움직임은 대학가를 넘어 중·고등학교 학생까지 확산했다.",
-          "뉴스후플러스가 학생층의 탄핵 반대 확산 소식을 보도했다."
-        ],
-        "source": "뉴스후플러스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9CTHZ1aWx1UFdKc1FsTFBlaHpKV3RwMEJvcm96WU9iUVFOb2o1c1paVmVEbU1CY3lobzRiZ1IzTkoyZFhSNW04WHFhT29aLVplQ2NRNGpDUHNiSXBBNDdXU2ktQXVXN3ZQSTU0dFpn?oc=5"
+        "title": "경산과학고, DGIST 부설 영재학교로 전환…2029년 개교 목표",
+        "summary": "(안동=연합뉴스) 김선형 기자 = 경북도는 경산과학고가 과학기술정보통신부의 과학기술원 부설 영재학교 지정·전환 공모에 최종 선정됐다고 29일 밝",
+        "source": "연합뉴스",
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229024800053"
       },
       {
-        "title": "폐교 4037 곳, 그 뒤는 장부에 없다 [도시해독]",
-        "summary": "폐교가 4037곳에 이르지만 그 이후의 현황은 장부에 남아 있지 않은 문제가 제기됐다.",
-        "points": [
-          "폐교가 4037곳에 이르는 것으로 나타났다.",
-          "폐교 이후의 상황은 장부에 기록되어 있지 않다는 점이 지적됐다.",
-          "주간조선이 도시해독 기획을 통해 폐교 문제를 다루었다."
-        ],
-        "source": "주간조선",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqQzZkSFdlVmJGRXp4TTBOTF9ic05walYyN0ZmU0lTZWY3V0R6V1pyQzJNWjFuNWpGR3dJeWxSNkZ5TDZXNzhBbk9BODdzUnJWa24xQVJsc1BSZkR4SWZfMWVtcjFXdFZiRWhZ?oc=5"
-      },
-      {
-        "title": "이기대·경기의회, 2027년 본예산서 중장년·사회연대경제 공정무역 예산 복원 … 42조 2,563억 새해 예산안 의결",
-        "summary": "이기대와 경기의회가 2027년 본예산에서 중장년·사회연대경제 공정무역 예산을 복원하고 42조 2,563억 원의 새해 예산안을 의결했다.",
-        "points": [
-          "2027년 본예산에서 중장년·사회연대경제 공정무역 예산이 복원됐다.",
-          "이기대와 경기의회는 42조 2,563억 원 규모의 새해 예산안을 의결했다.",
-          "오토투데이가 2027년 본예산 복원 및 의결 소식을 전했다."
-        ],
-        "source": "오토투데이",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKaUtNR3VScmVBWGw2OHF3endVTDJXM0k0MUZjeDVMOVhrZkR3UzZJWklNV09iMDJOQ2J3blZoMngxZ3l0S1hSSmdLMEtqMWVoRi05a2V5VHJTUVRIUVRQaWQ1WnpEOEdfU3dEaXYxTQ?oc=5"
-      },
-      {
-        "title": "창원시, 공적 항공마일리지 활용… 사회복지시설 1500만원 상당 생필품 기부",
-        "summary": "창원시가 공적 항공마일리지를 활용해 사회복지시설에 1500만 원 상당의 생필품을 기부했다.",
-        "points": [
-          "창원시가 공적 항공마일리지를 기부에 활용했다.",
-          "기부 대상은 사회복지시설이다.",
-          "1500만 원 상당의 생필품이 전달됐다고 더쎈뉴스가 보도했다."
-        ],
-        "source": "더쎈뉴스",
-        "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBnVFV1U0VoTV81bmlwdVRyaXFDZ0NNdkJhWFNDb3dHdE9IYjdwQlg2WFd6Qk9vQnJ2MUc5N2JZOXlqTldMdVlHRFZsZjZPQWkzS2dXUUswUjVHSGdDOEtINGI4X0ZWZnhr?oc=5"
+        "title": "안동 하회마을서 새해 해맞이 행사…떡국 나눔·탈춤 공연",
+        "summary": "(안동=연합뉴스) 김선형 기자 = 경북 안동하회마을보존회는 내년 1월 1일 세계유산 하회마을에서 정미년(丁未年) 해맞이 행사를 개최한다고 29일",
+        "source": "연합뉴스",
+        "date": "2026-12-29",
+        "url": "https://www.yna.co.kr/view/AKR20261229023200053"
       }
     ],
-    "overview": "화재와 안전망 점검, 고령사회와 탄핵 관련 논의, 연말 나눔 소식이 전해졌다."
+    "overview": "사법 수사 결과와 제도 개편, 지역 인프라 및 교육 환경 개선 등 다양한 사회 소식이 전해졌습니다."
   },
   "marketing": {
     "keywords": [
       "#AI마케팅",
-      "#IP협업",
-      "#모델발탁",
-      "#판로지원",
+      "#숏폼마케팅",
+      "#글로벌마케팅",
+      "#스포츠마케팅",
       "#콘텐츠마케팅"
     ],
     "summary": [
       {
-        "title": "AI 도입과 마케팅 혁신",
-        "text": "광고 제작과 발표 자료 등 실무 전반에 AI가 확산되고, 오픈AI의 인력 모집과 AI 리서치 논의도 이어졌다.",
-        "subtitle": "기사 6건 · AI 매터스 외",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByUFVUQmxVaVNZOTBtUFFvYWlYQjFCd3BQNXA5cjNGZ19NZzhhd1FlM01JNjctZVB3NWZ0NUtyNzlkTktDWFdVQUdFV2NUUVFEZW9Eb3lyN3JLY3Y4MXZQd2tTME9zaGY4WkNicw?oc=5"
+        "title": "AI 기반 마케팅 혁신",
+        "text": "챗GPT·클로드 연동 UI리스 전환과 검색 데이터 분석 등 AI 기술을 마케팅 현장에 접목하는 흐름이 이어졌다.",
+        "subtitle": "기사 3건 · 매드타임스 외",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EbEw1N1lXa1IxZTBTY3hMOVNYQVZVUXlhdjJHdEk5MzZLMjljbEctaDNTT3JncDFGdUxib2R4VjMzQ19GSlFqLWM4bU5vV2Etam5lY0VHakQtUVM1ZGZ1Ym9UNHM2Z1pncFNwcg?oc=5"
       },
       {
-        "title": "IP·스타 모델 협업 활발",
-        "text": "유통·뷰티 업계가 해리포터 등 글로벌 IP 결합을 추진하고, 제니·신세경 등 모델 발탁으로 마케팅에 나섰다.",
-        "subtitle": "기사 5건 · 뉴시스 외",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wQ3dmMm4xTHdYNWlsaXEzQXltQ3JTRk9lYzhnV0plYXluVUNIbEhXU0VQQ1lRRHloNVFJaWRTWnNKc3dHTGxBdlVoVWx4SHVXeXZfTnlicXNhdkhHNXhSc9IBeEFVX3lxTE9paVJZUk1wYmV4VkdicnpXYmR5OXdzSmNXV1VaWXNsazU1cTF5SVBzVTduanpuSDFFcWZ5U2Rtd0F5dk9rN1RGV1Awc3M2azNMckZfR1Zlb1pJbEdFcFRqeHVwdG0tLUhodkFSTDlCemRiSDM5THpTUw?oc=5"
+        "title": "숏폼 중심 커머스 전환",
+        "text": "단순 조회수를 넘어 주문서 전환을 겨냥한 스타트업 투자와 숏폼 플랫폼 개설이 활발하다.",
+        "subtitle": "기사 2건 · ER 이코노믹리뷰 외",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mMjFYTzBQdlUyOG0tcmREZm9YX182RUdHcnZKV0w1bVlxYjNPbW9LMGVrWUI5b09oWGNLYWxEZWVDb3NSZVNDTHBkTXBuVWMxMlpNY3JHa3did2tBTnRVMUg0WXpHZ0xVSGloYQ?oc=5"
       },
       {
-        "title": "유통가 경쟁과 신년 마케팅",
-        "text": "무신사의 올리브영 저격 마케팅과 30분 장보기 약속, 천원짜리 행운 등 유통업계 신년맞이 행사가 주목받았다.",
-        "subtitle": "기사 3건 · 뉴스투데이 외",
-        "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNTnY4dk1lRkh3R3FPZXNMY2J1cWItZzA1cWxNbUdndS1iQUFwN3IxbkJKQWw1aFphRDdqY0FRaHlOc185VkdRMmowR3NiNEwySW9zdF9fMkVtTWM2cnl1ajNRZ2ZLWWNHZ2JQNDcxMmZQMUtXMWQxVlhha3I1dVdCMHdKWXkyaXl6S1hXYVMzMy1QYmRlbU1jaDlMZnNOX1owa2Z6VmYwLW04RkpaaFFqdXJOWW03eEZyRkY4c0tFYnRYV3NqY2l4bnFId0hfUTlVSUw2UTEtdjRTVUVmc05UMGxFdGNxbmlNMmMzN2p1WVRoUmM1NEZycTNRNEZrVXI5SFJsZVk2UFBJQXdCUDROUFdhcUFPUng1d2pCS29HSWNoQQ?oc=5"
+        "title": "글로벌 시장 공략 가속",
+        "text": "외국인 관광객 대상 마케팅 확대와 K-푸드 및 패션 브랜드의 해외 판로 개척이 지속되고 있다.",
+        "subtitle": "기사 3건 · 서울경제TV 외",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5felNfeFpsWGNHckUzS09SVl9kX0Q4V3FIRDVzSmdLQWhqdXI3YTdERVJndm5lb005VTFiYWRnNUtOdkRoa3VkV0pKWVI3RjlENEhMRkY3UlFwRlQzMHA4dW9NTU9oRjhsc2fSAW5BVV95cUxQejZPR1NkbVZhOVlUc1Z0WmdGVUFsQW5USnJ3dlNQN09oNW91eVhjTVpQSTE5U1VjUFVZSzg4cXI5bko4X2wtZ0o5Y3REX25UVTBvckY2WUx4RVVHamVRNklYWTQyQW5BejdTUzBXdw?oc=5"
       },
       {
-        "title": "지자체 판로 지원 확대",
-        "text": "경기도주식회사는 23억 원 거래액을 달성했고, 대구시는 섬유산업 온·오프라인 마케팅과 서울 전시장 조성을 추진한다.",
-        "subtitle": "기사 8건 · OMATE 시니어 외",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeHNBTEZoTnJzYUVhZ0dyRk9DSmd2bHVsUHZtWlJFZWdFMlV2d0FBVUdRZlVVd3hIZWY5MXZxcTFMNWdaaFRrWV9ZVjJQaHNNYWh1TERiVElTZ2UxbHZtXzc2V1pBX1prbURodDRGaG9adU1icWNzd0dYbFNPQy1ua2J4WlU?oc=5"
+        "title": "지역 활성화 스포츠 마케팅",
+        "text": "화천군 등 지자체들이 전국대회 유치를 통한 스포츠 마케팅으로 지역 경제 활성화 성과를 거두고 있다.",
+        "subtitle": "기사 4건 · 강원도민일보 외",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90Qks1dmVDMWl0LVdfbWF1MjV0ejIzNlNuV21MUmRSOFBwdE9jLW9YMXRTVXk4dnJHang2dTFyZzQyS09EZzhaTGY1Xy1qRThmR0pyanVWZldBcUnSAWBBVV95cUxPckJLT2lXNTNOY1VjOUpDb3RGdHEwVFRyMU5hY3UtN3NoQzRXeXVUWVJRWVdsRkdBOE5rV3NGdU5ZLUhVT3NJLUMzbkxTS09lRUNxa3E2TFZ3Q1pBZ3I3VEY?oc=5"
       },
       {
-        "title": "콘텐츠·광고 효율성 점검",
-        "text": "유튜버 실험 영상으로 자사몰을 키운 사례와 K콘텐츠 활용 해법, 광고비 지출의 수익성 영향이 함께 다뤄졌다.",
-        "subtitle": "기사 4건 · MTN 머니투데이방송 외",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBIQm9RLTloY1JiaWxUMmZFQkEza2V5N01ReGRtNl91MnBXV29rV3ZrSHdXa2F4M2tUT1p5Y2FKTFVYdHJMaGRuM201aEVKVWhOWTZnQUM5YjlJN3pEY0JxMjd2UWpuZUVL0gFsQVVfeXFMT2NYX25tX053a01uc2xhQ3dpcUg2VTYwVDE4MFM2OUJYcXd2dDJUUFVCWC1tVG1OU01KSDRTZUhHdGw1eGhkb3l2V0JXa3o3S2Jvd2tDWDAxdGxTc1lrN2VaelBDZm0tVERGem5j?oc=5"
+        "title": "콘텐츠 및 플랫폼 확장",
+        "text": "유튜브 채널 성장과 함께 메신저 플랫폼을 활용한 맞춤형 마케팅 전략이 부각되고 있다.",
+        "subtitle": "기사 3건 · 더트래커 외",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5zTDl1OXpYbUFhY0o4UFotbW0wazVkdUx2SjVndFhqNGpNaklrYmJBdGdFaUVRbXRvU09GYUxCbW45RXBHOThKTVZjN3JIa1JBUVFuVms0TTB4aTR1Y2trRWw4WFhSZWpBRFBVWG5pYWtNM3Rq?oc=5"
       }
     ],
     "news": [
       {
-        "title": "오픈AI, AI 하드웨어 오프라인 판매 채비…서울·도쿄서 마케팅 인력 모집",
-        "summary": "오픈AI가 AI 하드웨어의 오프라인 판매를 준비하며 서울과 도쿄에서 마케팅 인력을 모집하고 있다.",
+        "title": "드래프타입, 30억 원 규모 시리즈 B 투자 유치… AI 기반 옥외광고 사업 확대",
+        "summary": "드래프타입이 30억 원 규모 시리즈 B 투자를 유치하며 AI 기반 옥외광고 사업을 본격 확장한다.",
         "points": [
-          "오픈AI가 AI 하드웨어 오프라인 판매를 준비하고 있다.",
-          "판매 채비를 위해 서울에서 마케팅 인력을 모집한다.",
-          "도쿄에서도 함께 마케팅 인력 모집에 나섰다."
+          "드래프타입이 30억 원 규모의 시리즈 B 투자를 유치했다.",
+          "투자 유치를 발판으로 AI 기반 옥외광고 사업을 확대한다.",
+          "기술력을 기반으로 광고 시장 내 입지를 넓히고 있다."
         ],
-        "source": "한국미디어창업뉴스",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hZlJsc1o1c2txQ0hWeGVleUdydmtmZUxjWTFfQ082ajNPb25NemhzY1kzZ0VyZFFTWkhNUnp4Tk1ObzlHVE9oZnprYjdXOFZqQV9QWEhHME9hQk5HbGxvUzA3MmlpYW91aWo5UNIBcEFVX3lxTE1wVEJKQ1YzZklvYXJpYm1NVzhVcmNKRzFSbm00cFJjX1dyNVZrXzZBQVpCSmVtb0Fsbnoybkd6WUpwYzJLVVU4VFlEVmlSRWd3eDRUOVZDdGEzNHM3OGVHNDVUazZOeXNoQ3VpWjkzXzU?oc=5"
+        "source": "매드타임스",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9EbEw1N1lXa1IxZTBTY3hMOVNYQVZVUXlhdjJHdEk5MzZLMjljbEctaDNTT3JncDFGdUxib2R4VjMzQ19GSlFqLWM4bU5vV2Etam5lY0VHakQtUVM1ZGZ1Ym9UNHM2Z1pncFNwcg?oc=5"
       },
       {
-        "title": "한컴유디엠, 광고 제작 전 과정에 AI 도입…콘텐츠 자동화 컨설팅 확대",
-        "summary": "한컴유디엠이 광고 제작 전 과정에 AI를 도입하고 콘텐츠 자동화 컨설팅 사업을 확대한다.",
+        "title": "\"조회수 대신 주문서 보는 숏폼 시장\" 뉴패러다임 스타트뷰에 프리A 투자 단행",
+        "summary": "뉴패러다임이 조회수보다 실주문에 집중하는 숏폼 스타트업 스타트뷰에 프리A 투자를 집행했다.",
         "points": [
-          "한컴유디엠이 광고 제작 전 과정에 AI를 도입했다.",
-          "콘텐츠 자동화 컨설팅 영역을 확대하고 있다.",
-          "광고 제작과 컨설팅 전반에서 AI 기반 자동화를 추진한다."
+          "숏폼 시장이 조회수 중심에서 주문서 확인 중심으로 변화하고 있다.",
+          "뉴패러다임이 스타트뷰에 프리A 투자를 단행했다.",
+          "커머스 전환 중심의 숏폼 비즈니스 모델이 주목받고 있다."
         ],
-        "source": "파이낸셜신문",
-        "date": "2026-12-27",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5OOHhEa1JfVXNQNEJVWkE4MXNRRndtLUR6SHVEaGVtX3VPUV8tNTBkR2N2dVhNcWgxdW9nVnJSLXRBeUg2Mm43UWZuZmNvYmVMN0x3SDRXVlJKZXdiTmZJOTNWMW1OYzdLY1ZZ?oc=5"
+        "source": "ER 이코노믹리뷰",
+        "date": "2026-12-29",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1mMjFYTzBQdlUyOG0tcmREZm9YX182RUdHcnZKV0w1bVlxYjNPbW9LMGVrWUI5b09oWGNLYWxEZWVDb3NSZVNDTHBkTXBuVWMxMlpNY3JHa3did2tBTnRVMUg0WXpHZ0xVSGloYQ?oc=5"
       },
       {
-        "title": "올리브영 저격한 무신사…파격적 마케팅, 득일까 독일까",
-        "summary": "무신사가 올리브영을 저격하는 파격적인 마케팅을 펼친 가운데, 이에 대한 득실 여부가 주목받고 있다.",
+        "title": "스토리카, 마케팅 업무 'UI리스' 전환…대시보드 없애고 챗GPT·클로드 연동",
+        "summary": "스토리카가 대시보드를 없애고 챗GPT와 클로드를 연동하는 'UI리스' 마케팅 업무 환경을 도입했다.",
         "points": [
-          "무신사가 올리브영을 저격하는 마케팅을 선보였다.",
-          "이번 행보는 파격적 마케팅 사례로 다뤄지고 있다.",
-          "해당 마케팅이 득이 될지 독이 될지에 대한 논의가 제기됐다."
+          "스토리카가 마케팅 업무 환경을 'UI리스'로 전환했다.",
+          "기존 대시보드를 제거하고 챗GPT와 클로드를 직접 연동했다.",
+          "생성형 AI를 결합해 업무 프로세스를 효율화했다."
         ],
-        "source": "데일리안",
+        "source": "전자신문",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNTnY4dk1lRkh3R3FPZXNMY2J1cWItZzA1cWxNbUdndS1iQUFwN3IxbkJKQWw1aFphRDdqY0FRaHlOc185VkdRMmowR3NiNEwySW9zdF9fMkVtTWM2cnl1ajNRZ2ZLWWNHZ2JQNDcxMmZQMUtXMWQxVlhha3I1dVdCMHdKWXkyaXl6S1hXYVMzMy1QYmRlbU1jaDlMZnNOX1owa2Z6VmYwLW04RkpaaFFqdXJOWW03eEZyRkY4c0tFYnRYV3NqY2l4bnFId0hfUTlVSUw2UTEtdjRTVUVmc05UMGxFdGNxbmlNMmMzN2p1WVRoUmM1NEZycTNRNEZrVXI5SFJsZVk2UFBJQXdCUDROUFdhcUFPUng1d2pCS29HSWNoQQ?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBlbTBoNHdqaVRldF9SVGs4TmdBWnJfdXhZZTdxZWljd3hfcTJDNTU2aFdoUGNqUVdjQVFZQ0l0dHMxYlVPSEprMW51bVpiQQ?oc=5"
       },
       {
-        "title": "롯데백화점, 명동 새단장하고 제니와 함께 글로벌 도약",
-        "summary": "롯데백화점이 명동 점포를 새단장하고 제니와 함께 글로벌 도약에 나선다.",
+        "title": "LF 헤지스, 명동 매장 외국인 매출 80%↑…귀국 후까지 마케팅 확대",
+        "summary": "LF 헤지스가 명동 매장에서 외국인 매출을 80% 늘리고 귀국 후 마케팅까지 범위를 넓힌다.",
         "points": [
-          "롯데백화점이 명동 새단장을 진행했다.",
-          "제니와 함께하는 협업을 추진한다.",
-          "이를 통해 글로벌 도약을 도모한다."
+          "LF 헤지스 명동 매장의 외국인 매출이 80% 증가했다.",
+          "방문 시점뿐 아니라 고객 귀국 후까지 마케팅을 확대한다.",
+          "글로벌 고객을 겨냥한 연속적 마케팅 전략을 실행하고 있다."
         ],
-        "source": "중앙일보",
+        "source": "서울경제TV",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE10QjdBTWFVVVBrRDByelNMdHo5ZzBsc2ZBanAxUzhVM2JTeEtEcVpaZzVic2VSQ2FwT0R0eWhNRkNmSjlfNFJCVlo4UFV4YV9wVkpVeDlB?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE4wUEFQWlJ3ZkQ2X3loWHE2aFp6SktDb29aWEVWX2NsQjVnRE5qWHRXakZSRkVTSWhXUVRMMnhwNGluckd3ZVJrS21VUldaTzVTeHlJRkE4NGNpRHFqVkxHSzdWejA?oc=5"
       },
       {
-        "title": "뷰티·생활용품 업계…’글로벌 메가 IP’ 결합 펀슈머 마케팅 눈길",
-        "summary": "뷰티와 생활용품 업계가 글로벌 메가 IP를 결합한 펀슈머 마케팅으로 눈길을 끌고 있다.",
+        "title": "오픈AI, 서울서 하드웨어 마케팅 담당자 채용…매장 체험 공간도 준비",
+        "summary": "오픈AI가 서울에서 하드웨어 마케팅 담당자를 채용하며 오프라인 매장 체험 공간 마련에 나섰다.",
         "points": [
-          "뷰티 및 생활용품 업계가 마케팅에 글로벌 메가 IP를 결합하고 있다.",
-          "재미를 추구하는 펀슈머 마케팅 방식이 활용되고 있다.",
-          "업계의 이 같은 IP 결합 펀슈머 마케팅이 눈길을 끌고 있다."
+          "오픈AI가 서울 지역 하드웨어 마케팅 담당 인력을 채용 중이다.",
+          "소비자 접점을 위한 오프라인 매장 체험 공간을 준비하고 있다.",
+          "한국 시장 내 하드웨어 비즈니스 전개를 모색하고 있다."
         ],
-        "source": "테넌트뉴스",
+        "source": "AI 매터스",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9COS1ZUlRQNEx4WXg0NUZFbHd4LWV2QzEzSDFBMTg1QjNULXMxdDBCajVYclBiYzZ5d0NLaDRxdUVqeVlIbWJvZV95QmE?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xME5CMHBlaG1iU3l5cW8wSjlRb0FJZlVLX0Zld3hMdU54ZWo5Tzl5MHUzMkQzV0Y1U205VXFNZkRkZERpYlR4V1V0X0hBdDJ2eEpKMQ?oc=5"
       },
       {
-        "title": "경기도주식회사, 도내 중소기업 홈쇼핑·라이브커머스 방송 지원. 23억 원 거래액 달성",
-        "summary": "경기도주식회사가 도내 중소기업의 홈쇼핑과 라이브커머스 방송을 지원해 23억 원의 거래액을 달성했다.",
+        "title": "한국콜마, ODM 업계 최초 유튜브 실버버튼…글로벌 K뷰티 마케팅 강화",
+        "summary": "한국콜마가 화장품 ODM 업계 최초로 유튜브 실버버튼을 획득하며 글로벌 K뷰티 마케팅을 강화한다.",
         "points": [
-          "경기도주식회사가 도내 중소기업을 대상으로 방송 지원을 실시했다.",
-          "지원 분야는 홈쇼핑과 라이브커머스 방송이다.",
-          "이를 통해 23억 원의 거래액을 달성했다."
+          "한국콜마가 화장품 ODM 업계 최초로 유튜브 실버버튼을 받았다.",
+          "유튜브 채널을 활용해 콘텐츠 마케팅을 본격적으로 확대하고 있다.",
+          "이를 통해 글로벌 K뷰티 마케팅 경쟁력을 강화한다."
         ],
-        "source": "경기도뉴스포털",
+        "source": "스마트경제",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeHNBTEZoTnJzYUVhZ0dyRk9DSmd2bHVsUHZtWlJFZWdFMlV2d0FBVUdRZlVVd3hIZWY5MXZxcTFMNWdaaFRrWV9ZVjJQaHNNYWh1TERiVElTZ2UxbHZtXzc2V1pBX1prbURodDRGaG9adU1icWNzd0dYbFNPQy1ua2J4WlU?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBfSVhITVZHLXFtbURCcG00VVBiYUJLalJyOGpqeTJzeEZxYUhiWnpka2xRYkQ5b2RrMG42bFhDQXBsSEl6N01IcjFXQmJuTnUzNHlhblliZ2ZaUG1yRENlUThPOGk1Qm9uSEtRMzNobm4?oc=5"
       },
       {
-        "title": "64년 방역 회사 국보싸이언스, 유튜버 실험 영상으로 자사몰 키우다",
-        "summary": "64년 업력의 방역 회사 국보싸이언스가 유튜버 실험 영상을 활용한 마케팅으로 자사몰을 성장시켰다.",
+        "title": "화천군 스포츠 마케팅 성과…16개 전국대회에 2만2천명 방문",
+        "summary": "화천군이 스포츠 마케팅을 통해 16개 전국대회 유치 및 2만2천 명 방문 성과를 냈다.",
         "points": [
-          "국보싸이언스는 64년 역사를 지닌 방역 회사다.",
-          "유튜버 실험 영상을 마케팅에 활용했다.",
-          "이를 통해 자사몰을 키우는 성과를 거뒀다."
+          "화천군이 스포츠 마케팅을 통해 16개 전국대회를 개최했다.",
+          "총 2만2천 명의 방문객을 유치하는 성과를 거두었다.",
+          "스포츠 대회를 통해 지역 활성화를 성공적으로 이끌어냈다."
         ],
-        "source": "블로터",
+        "source": "연합뉴스",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBIQm9RLTloY1JiaWxUMmZFQkEza2V5N01ReGRtNl91MnBXV29rV3ZrSHdXa2F4M2tUT1p5Y2FKTFVYdHJMaGRuM201aEVKVWhOWTZnQUM5YjlJN3pEY0JxMjd2UWpuZUVL0gFsQVVfeXFMT2NYX25tX053a01uc2xhQ3dpcUg2VTYwVDE4MFM2OUJYcXd2dDJUUFVCWC1tVG1OU01KSDRTZUhHdGw1eGhkb3l2V0JXa3o3S2Jvd2tDWDAxdGxTc1lrN2VaelBDZm0tVERGem5j?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90Qks1dmVDMWl0LVdfbWF1MjV0ejIzNlNuV21MUmRSOFBwdE9jLW9YMXRTVXk4dnJHang2dTFyZzQyS09EZzhaTGY1Xy1qRThmR0pyanVWZldBcUnSAWBBVV95cUxPckJLT2lXNTNOY1VjOUpDb3RGdHEwVFRyMU5hY3UtN3NoQzRXeXVUWVJRWVdsRkdBOE5rV3NGdU5ZLUhVT3NJLUMzbkxTS09lRUNxa3E2TFZ3Q1pBZ3I3VEY?oc=5"
       },
       {
-        "title": "[IB토마토]세나테크놀로지, 매출 키운 광고비…수익성엔 부메랑",
-        "summary": "세나테크놀로지가 광고비 지출로 매출을 키웠으나 수익성에는 부정적인 영향을 받았다.",
+        "title": "와일리, 검색 데이터 AI로 분석 최적 마케팅 추천",
+        "summary": "와일리가 검색 데이터를 AI로 정밀 분석해 기업에 최적화된 마케팅 전략을 추천한다.",
         "points": [
-          "세나테크놀로지가 광고비를 통해 매출을 키웠다.",
-          "반면 해당 광고비는 수익성 측면에서 부메랑으로 작용했다.",
-          "매출 성장과 수익성 간의 상반된 결과가 나타났다."
+          "와일리가 검색 데이터를 인공지능으로 분석하는 기술을 선보였다.",
+          "데이터 기반으로 기업에 가장 적합한 마케팅 전략을 제안한다.",
+          "AI 분석을 통한 마케팅 의사결정 효율화를 도모한다."
         ],
-        "source": "뉴스토마토",
+        "source": "한국일보",
         "date": "2026-12-28",
-        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9TbWlybHVISkZLbk5yRFA2NGRGTTU3MGEzbXRvckJlZ2Z5M0FWZk1KaVREQkEzOWFvTEFPcU9DSkluTFVYTXBHSy13YTNRWTNnMmtQTkFhWXZqanpad1BWXw?oc=5"
+        "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTbno2UkxzMEQtMXg5c3ctQmpacHkzbHlFTmZSVnItOTVXZ2RPUnllRVhXQXN4Y3U3SE16N2xyNE1NV1AtaTl1UXVFT0E4TXA0V18xQlVfRV9FckdkYTdBZFEzTGNsZ0xTclMzei1R0gFzQVVfeXFMTnNVUnVQblE0UlkxbkVFS3JLM3NudDdNLWxRbzdQOGVoVDVYQ3JxaGZpLXJpUURTeFVYWU5oQkZYbm1ldmdQRC1GZWw1bmp4T2k2WnBZcVhNT2JfQkxubjJBZ0VyYWhMNGtJOGVpSEdTZjlvcw?oc=5"
       }
     ],
-    "overview": "AI 활용과 메가 IP·스타 모델 협업이 두드러지며, 지자체의 온·오프라인 판로 지원 소식도 이어졌다.",
+    "overview": "AI 연동 솔루션 및 숏폼 기반 비즈니스 확대와 함께 글로벌 공략 및 지역 마케팅이 두드러진 하루였다.",
     "papers": [
       {
         "title": "EXPRESS: Bayesian Machine Learning Approach for Modeling Dynamic Consumer Preferences",
@@ -825,22 +779,10 @@ window.NEWS_DATA = {
         "year": "2026-12-25",
         "url": "https://doi.org/10.1177/00222437261522405",
         "abstract": "Predicting consumer preferences in dynamic markets is crucial in marketing. Existing methods for modeling dynamic heterogeneity either use restrictive individual-level preference trajectories or, as in recent Gaussian process-based approaches, induce unimodal population heterogeneity distributions. This can prevent them from capturing the growth, decline, or divergence of consumer segments over time. We introduce a novel Bayesian nonparametric machine learning framework that leverages a dependent Dirichlet process to overcome these constraints. Our approach combines Dirichlet processes and Gaussian processes to flexibly model a collection of temporally correlated population distributions, capturing preference trajectories and possible multimodal population heterogeneity. In simulations with multimodal population distributions, our model recovers parameters more accurately than a state-of-the-art GP benchmark. It also improves holdout choice prediction accuracy significantly. In addition, our model's performance is comparable to that of the benchmark when data originate from the benchmark. An application to IRI scanner data spanning the Great Recession shows that our model improves future purchase prediction accuracy compared to the benchmark and provides own-price elasticity estimates that are smaller in magnitude. Finally, we show that coupon targeting strategies based on our model can generate higher profits across categories.",
-        "question": "동적 시장에서 다봉형 소비자 선호 분포를 어떻게 모델링할 수 있는가?",
-        "method": "디리클레·가우스 과정을 결합한 베이지안 ML 및 시뮬레이션·스캐너 데이터 분석.",
-        "findings": "벤치마크 대비 모수 복원과 구매 예측 정확도를 높이고 더 작은 탄력성을 보였다.",
-        "implication": "이 모델 기반의 쿠폰 타겟팅 전략은 카테고리 전반에서 더 높은 수익을 창출한다."
-      },
-      {
-        "title": "EXPRESS: The Triumph of Diversity: The Benefits of Emotional Diversity in Online Reviews",
-        "authors": "Chen et al.",
-        "journal": "Journal of Marketing Research",
-        "year": "2026-12-22",
-        "url": "https://doi.org/10.1177/00222437261521935",
-        "abstract": "Online reviews often contain multiple emotional expressions, yet little is known about how the diversity of these expressions shapes consumer responses. Drawing on the Emotions as Social Information (EASI) model, this research proposes that emotional diversity serves as a social signal of reviewer sincerity and effort, increasing perceived review helpfulness and downstream consumer responses. Across large-scale field analyses and controlled experiments, emotionally diverse reviews are perceived as more helpful and exert greater influence on consumer behavior, including purchase intention and add-to-cart behavior. These effects are stronger when emotional expressions are grounded in human experience, as in organic rather than solicited reviews, and are attenuated when reviews are perceived to involve AI assistance. A final two-stage intervention study shows that a simple prompt can increase emotional diversity without changing consumers’ underlying evaluations, and that prompt-induced emotional diversity enhances perceived helpfulness and subsequently increases purchase intention. The findings identify emotional diversity as a consequential and actionable feature of consumer-generated content.",
-        "question": "온라인 리뷰의 정서적 다양성이 소비자 반응에 어떤 영향을 미치는가?",
-        "method": "대규모 현장 분석, 통제 실험 및 2단계 개입 연구를 수행했다.",
-        "findings": "정서적 다양성이 리뷰 유용성과 구매 의도를 높이며 AI 개입 인식 시 약화된다.",
-        "implication": "간단한 프롬프트로 정서적 다양성을 유도해 소비자 반응을 높일 수 있다."
+        "question": "동적 시장의 소비자 선호와 다봉형 이질성을 어떻게 모델링할 것인가?",
+        "method": "디리클레·가우스 과정을 결합한 베이지안 머신러닝 및 데이터 분석.",
+        "findings": "모수 복원과 구매 예측 정확도를 개선하고 가격 탄력성을 낮게 추정함.",
+        "implication": "모델 기반 쿠폰 타깃팅으로 더 높은 수익을 창출할 수 있다."
       },
       {
         "title": "Nicknaming Strategies for Autonomous Products",
@@ -849,10 +791,21 @@ window.NEWS_DATA = {
         "year": "2026-12-23",
         "url": "https://doi.org/10.1093/jcr/ucag045",
         "abstract": "As autonomous products increasingly take over tasks and decisions, questions arise about how consumers can maintain a sense of control over these products. This research examines nicknaming strategies for autonomous products as ways to increase perceived control and improve attitudes. A field survey and an analysis of web-scraped reviews show that consumer-created nicknaming (e.g., a consumer gives their robot vacuum the nickname “Robbie”) is positively associated with attitudes. Seven preregistered experiments show that nicknaming causally improves attitudes, with perceived control as one of several underlying mechanisms. The effect differs from that of anthropomorphizing the product or customizing its appearance (e.g., color). Importantly for managers, consumer-selected nicknaming (a consumer selects from a predefined list of nicknames) yields similar benefits to consumer-created nicknaming, whereas company-created nicknaming (the company assigns a nickname) produces weaker and less reliable benefits. In line with a control account, the nicknaming effect is attenuated for conventional (vs. autonomous) products and when nicknames signal high power (e.g., “Boss”) rather than low power (e.g., “Assistant”). These findings contribute to consumer research on new technologies and nicknaming and provide firms with a simple tool for marketing autonomous products.",
-        "question": "자율 제품의 별명 짓기가 소비자의 통제감과 태도를 개선하는가?",
-        "method": "현장 설문, 웹 스크래핑 리뷰 분석 및 7개의 사전 등록 실험을 진행했다.",
-        "findings": "소비자 생성·선택형 별명이 통제감을 매개로 태도를 높이며 기업 부여형은 약하다.",
-        "implication": "기업은 자율 제품 마케팅에 소비자 선택형 별명 부여 도구를 활용할 수 있다."
+        "question": "자율형 제품에 별칭을 붙이는 전략이 통제감과 태도에 미치는 영향은?",
+        "method": "현장 설문, 웹 스크래핑 리뷰 분석, 7개의 사전 등록 실험을 수행함.",
+        "findings": "소비자가 생성·선택한 별칭은 지각된 통제감을 높여 제품 태도를 개선함.",
+        "implication": "자율형 제품 마케팅 시 소비자가 별칭을 고를 수 있게 하는 것이 유용함."
+      },
+      {
+        "title": "Brand-Neutral Content Marketing and Endogenous Search Prominence",
+        "authors": "Lu",
+        "journal": "Marketing Science",
+        "year": "2026-12-28",
+        "url": "https://doi.org/10.1287/mksc.2023.0558",
+        "abstract": "Brand-neutral content marketing can make a firm consumers’ first search destination, even as rivals use brand-specific information to compete for those consumers. This study shows how consumer information needs and rival pricing jointly determine the value of this early position and firms’ incentives to adopt content marketing.",
+        "question": "브랜드 중립 콘텐츠 마케팅의 가치와 도입 유인을 결정하는 요인은?",
+        "findings": "소비자 정보 요구와 경쟁사 가격 책정이 탐색 우위 가치와 유인을 결정함.",
+        "implication": "정보 요구와 경쟁 가격을 고려하여 콘텐츠 마케팅 전략을 수립해야 함."
       },
       {
         "title": "EXPRESS: Who Should Advocate after a Brand Transgression? Organization versus Employee Advocacy and Consumer Responses",
@@ -861,22 +814,10 @@ window.NEWS_DATA = {
         "year": "2026-12-25",
         "url": "https://doi.org/10.1177/10949968261522393",
         "abstract": "Firms facing brand transgressions must decide not only what to communicate, but also who should communicate post-transgression. This research examines whether post-transgression advocacy is more effective when it originates from the organization, through an official organization-generated message, or from an employee, through an individual advocacy message. Across several experimental studies, we show that organizational advocacy generates more favorable consumer responses than employee advocacy following a brand transgression. We further identify perceived authenticity and consumer forgiveness as sequential mechanisms. We also examine perceived employee autonomy as a boundary condition. Employee advocacy that is perceived as autonomous rather than company-directed restores brand authenticity to a greater extent, narrowing but not closing the gap with organization advocacy, whose advantage in forgiveness and consumer responses persists. These findings contribute to research on brand transgressions, online advocacy, and social media communication by showing that advocacy source shapes perceived authenticity after a transgression. The results also offer managerial implications for firms designing social media responses after transgression, highlighting the importance of making employee autonomy salient when employees advocate for the brand.",
-        "question": "브랜드 일탈 후 조직과 직원 중 누구의 옹호가 더 효과적인가?",
-        "method": "조직 옹호와 직원 옹호를 비교하는 여러 실험 연구를 수행했다.",
-        "findings": "조직 옹호가 진정성과 용서를 통해 더 호의적 반응을 얻으며 직원 자율성이 격차를 줄인다.",
-        "implication": "일탈 후 직원이 브랜드를 옹호할 때는 직원의 자율성이 부각되도록 설계해야 한다."
-      },
-      {
-        "title": "EXPRESS: Understanding Virtual Influencer Humanness: Scale Development and Impacts on Consumer Engagement and Brand Endorsement",
-        "authors": "Nguyen et al.",
-        "journal": "Journal of Interactive Marketing",
-        "year": "2026-12-22",
-        "url": "https://doi.org/10.1177/10949968261520977",
-        "abstract": "Virtual influencers (VIs) are transforming influencer marketing, yet little is known about how consumers evaluate their humanness or how these perceptions shape consumer engagement and persuasion. This paper addresses these questions through a multi-method approach. First, we analyze thousands of social media comments on VI posts and draw on anthropomorphism research to identify the dimensions consumers use to evaluate VIs’ perceived humanness. Building on these insights, Study 1 develops and validates the VI Humanness Scale, a multidimensional measure capturing surface-level humanness (appearance and behavioral realism) and internal/inferred humanness (mental state and warmth). Studies 2a, 2b, and 2c apply this scale to examine how perceived humanness influences consumer responses. The results show that consumers place greater weight on inferred human qualities than on visible realism cues: mental state and warmth are stronger predictors of consumer engagement and brand endorsement than appearance and behavioral realism. Greater perceived humanness increases consumer engagement, although its positive effect on brand endorsement diminishes at higher levels of perceived humanness. VI endorsements are also more effective for lesser-known brands and in low-involvement consumer purchase contexts. Overall, the findings offer a multidimensional framework distinguishing surface-level from inferred VI humanness and demonstrate how these dimensions shape consumer behavior.",
-        "question": "가상 인플루언서의 인간다움이 참여와 브랜드 보증에 미치는 영향은?",
-        "method": "소셜 댓글 분석, 척도 개발(연구 1) 및 적용 연구(연구 2a-2c)를 수행했다.",
-        "findings": "외적 사실성보다 내적 인간다움(정신·온기)이 참여와 브랜드 보증의 더 강한 예측 요인이다.",
-        "implication": "가상 인플루언서 보증은 인지도가 낮은 브랜드와 저관여 구매 상황에서 더 효과적이다."
+        "question": "브랜드 위반 후 조직과 직원 중 누구의 옹호 메시지가 더 효과적인가?",
+        "method": "여러 차례의 실험 연구를 수행함.",
+        "findings": "조직 차원의 옹호가 지각된 진정성과 용서를 높여 더 호의적 반응을 얻음.",
+        "implication": "위반 후 대응 시 조직 차원에서 하거나 직원 자율성을 부각해야 함."
       },
       {
         "title": "From skits to screens: a processual framework of influencer trajectories in platform ecosystems",
@@ -885,12 +826,12 @@ window.NEWS_DATA = {
         "year": "2026-12-23",
         "url": "https://doi.org/10.1108/ejm-01-2026-0009",
         "abstract": "Purpose This study aims to examine how influencer trajectories emerge, evolve and are sustained within platform-mediated ecosystems. Moving beyond static, effectiveness-oriented research, it advances a processual understanding of why some influencers convert early visibility into sustained relevance while others struggle to maintain momentum over time. Design/methodology/approach An inductive qualitative design was used, focusing on the Nigerian influencer ecosystem. Data collection included content analysis, stakeholder mapping, five in-depth influencer case studies and semi-structured interviews with 39 ecosystem actors, such as influencers, brand managers, agency executives and regulators. Inductive thematic analysis identified mechanisms shaping influencer development. Findings Influencer trajectories unfold through three interrelated mechanisms: cultural embedding, ecosystem negotiation and trajectory management. Cultural embedding establishes legitimacy through alignment with shared meanings and lived experiences. Ecosystem negotiation translates legitimacy into strategic positioning within a multi-actor system shaped by platform governance and institutional conditions. Trajectory management explains how influencers sustain relevance and extend their careers through adaptive practices such as platform sequencing, diversification and transnational expansion. The findings also identify failure pathways, showing that progression is selective and contingent. Research limitations/implications The study advances a trajectory-based, processual perspective on influencer development by explaining how legitimacy, stakeholder negotiation and adaptive agency shape influencer trajectories over time. The findings also offer practical insights for brands, agencies, influencers, platform managers and regulators seeking to support sustainable creator development and long-term influence within platform ecosystems. Practical implications The findings also offer practical insights for brands, agencies, influencers, platform managers and regulators seeking to support sustainable creator development and long-term influence within platform ecosystems. Originality/value The paper introduces the Influence Ecosystem Trajectory framework, explaining how legitimacy, positioning and adaptation interact sequentially and recursively to shape influencer trajectories from emergence to sustained relevance within platform ecosystems.",
-        "question": "플랫폼 생태계에서 인플루언서의 성장 경로는 어떻게 형성·유지되는가?",
-        "method": "나이지리아 생태계 대상 콘텐츠 분석, 5건 사례 연구 및 39명 반구조화 면접을 했다.",
-        "findings": "인플루언서 경로는 문화적 배태, 생태계 협상, 경로 관리의 세 메커니즘으로 전개된다.",
-        "implication": "이해관계자들이 크리에이터의 지속 가능한 장기적 성장을 지원할 실무적 통찰을 제공한다."
+        "question": "플랫폼 생태계에서 인플루언서 궤적은 어떻게 형성되고 지속되는가?",
+        "method": "내용 분석, 사례 연구, 39명의 이해관계자 인터뷰를 진행함.",
+        "findings": "문화적 배태, 생태계 협상, 궤적 관리 메커니즘을 통해 궤적이 전개됨.",
+        "implication": "지속적 영향력 유지를 위해 다각화 등 적응적 궤적 관리가 필요함."
       }
     ],
-    "papers_week": "12.22 ~ 12.28"
+    "papers_week": "12.23 ~ 12.29"
   }
 };
